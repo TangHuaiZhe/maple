@@ -8,6 +8,7 @@ test("createMiniBuildInfo returns package version and git metadata", () => {
     version: "2.3.4",
     execGit: (command) => {
       if (command === "rev-parse --short=12 HEAD") return "abcdef123456";
+      if (command === "rev-parse --abbrev-ref HEAD") return "codex/version-info";
       if (command === "rev-parse HEAD") return "abcdef1234567890";
       if (command === "log -1 --format=%cI") return "2026-05-04T10:20:30+08:00";
       if (command === "log -1 --format=%s") return "Add version page";
@@ -18,6 +19,7 @@ test("createMiniBuildInfo returns package version and git metadata", () => {
 
   assert.deepEqual(info, {
     version: "2.3.4",
+    branch: "codex/version-info",
     commit: "abcdef123456",
     commitFull: "abcdef1234567890",
     commitDate: "2026-05-04T10:20:30+08:00",
@@ -36,6 +38,7 @@ test("createMiniBuildInfo falls back when git metadata is unavailable", () => {
   });
 
   assert.equal(info.version, "1.0.0");
+  assert.equal(info.branch, "unknown");
   assert.equal(info.commit, "unknown");
   assert.equal(info.commitFull, "unknown");
   assert.equal(info.commitDate, "unknown");
