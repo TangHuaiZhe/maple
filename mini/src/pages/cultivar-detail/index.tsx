@@ -2,6 +2,7 @@ import { Image, View, Text } from '@tarojs/components'
 import Taro, { useShareAppMessage } from '@tarojs/taro'
 import { useEffect } from 'react'
 import { useCultivarDetail } from '../../hooks/useCultivarDetail'
+import { useCatalog } from '../../hooks/useCatalog'
 import { useFavorites } from '../../hooks/useFavorites'
 import { useLocale } from '../../hooks/useLocale'
 import { InfoSection } from '../../components/InfoSection'
@@ -20,6 +21,7 @@ export default function CultivarDetailPage() {
   const id = currentPage?.options?.id as string | undefined
 
   const { detail, loading, error } = useCultivarDetail(id)
+  const { thumbnailManifest } = useCatalog()
   const { locale } = useLocale()
   const { isFavorite, toggleFavorite } = useFavorites()
 
@@ -51,8 +53,8 @@ export default function CultivarDetailPage() {
   const localized = getLocalizedDetail(detail, locale)
   const primary = getPrimaryName(locale, detail.display_name, detail.chinese_name)
   const secondary = getSecondaryName(locale, detail.display_name, detail.chinese_name)
-  const cover = getCardCover(detail)
-  const images = getGalleryImages(detail)
+  const cover = getCardCover(detail, thumbnailManifest)
+  const images = getGalleryImages(detail, thumbnailManifest)
   const basicRows = buildBasicInfoRows(localized, t.detail)
   const rhsRows = buildRhsInfoRows(localized, t.detail)
   const summary = buildSummary(localized.preferred_description)

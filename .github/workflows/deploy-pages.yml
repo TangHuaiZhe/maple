@@ -20,11 +20,16 @@ jobs:
     runs-on: ubuntu-latest
     env:
       VITE_PUBLIC_BASE: /${{ github.event.repository.name }}
-      VITE_ASSET_BASE_URL: https://maple-684e2.web.app
+      VITE_ASSET_BASE_URL: /${{ github.event.repository.name }}
+      VITE_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      VITE_THUMBNAIL_ONLY: "1"
 
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+
+      - name: Download deployed thumbnails from Git LFS
+        run: git lfs pull --include="public/thumbs/**" --exclude=""
 
       - name: Set up Node.js
         uses: actions/setup-node@v5
@@ -55,6 +60,11 @@ jobs:
           test -f dist/data/catalog.json
           test -f dist/data/image-thumbs.json
           test -d dist/thumbs
+
+          if grep -RIl --include='*.webp' '^version https://git-lfs.github.com/spec/v1$' dist/thumbs | grep -q .; then
+            echo "Git LFS pointer files found in the Pages artifact."
+            exit 1
+          fi
 
           if find dist -maxdepth 1 -type d \( \
             -name "rhs-images" \

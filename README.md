@@ -2,6 +2,8 @@
 
 日本枫树品种百科，涵盖 580 个品种，支持中英文双语、拼音搜索、RHS 获奖筛选、收藏管理。
 
+Web 线上地址：[https://tanghuaizhe.github.io/maple/](https://tanghuaizhe.github.io/maple/)
+
 ## 功能
 
 - **品种目录（探索）** — 580 个品种随机浏览，有图优先，支持下拉刷新重新打乱，中英文搜索（含拼音）
@@ -14,7 +16,7 @@
 ## 目录结构
 
 ```
-src/App.jsx          Web 应用（React + React Router）
+src/App.tsx          Web 应用（React + React Router）
 src/styles.css       Web 样式
 mini/                微信小程序（Taro 4 + React + TypeScript）
 public/data/         数据文件（直接维护，不由脚本生成）
@@ -38,9 +40,9 @@ scripts/             数据同步与图片抓取脚本（仅在需要从源数�
 
 ### 渲染链路与数据准源（Web + 小程序）
 
-- Web 列表页：运行时请求 `/data/catalog.json`（`src/dataUtils.mjs` -> `loadCatalog()`）
-- Web 详情页：运行时请求 `/data/details/{id}.json`（`src/dataUtils.mjs` -> `loadCultivar()`）
-- Web RHS 获奖页：当前使用 `src/App.jsx` 的 `RHS_AWARD_SELECTIONS` 常量（不读 `awards.json`）
+- Web 列表页：运行时请求 `/data/catalog.json`（`src/dataUtils.ts` -> `loadCatalog()`）
+- Web 详情页：运行时请求 `/data/details/{id}.json`（`src/dataUtils.ts` -> `loadCultivar()`）
+- Web RHS 获奖页：当前使用 `src/App.tsx` 的 `RHS_AWARD_SELECTIONS` 常量（不读 `awards.json`）
 - 小程序列表页：运行时请求 `/data/catalog.json`（`mini/src/services/catalog.ts`）
 - 小程序详情页：运行时请求 `/data/details/{id}.json`（`mini/src/services/cultivar.ts`）
 - 小程序流行品种：读取包内 `mini/src/pages/popular/popular-ids.json`，由 `npm run sync-mini-popular-ids` 从 `public/data/popular-ids.json` 同步
@@ -76,111 +78,28 @@ npm run image:thumbs:write -- --covers-only # 只为目录封面生成小程序/
 
 ## 部署
 
-### Firebase Hosting（当前 Web 线上环境）
+### GitHub Pages（唯一 Web 线上环境）
 
-本轮已将 Web 站点从腾讯云 CloudBase 迁移到 Firebase Hosting。
-
-- Firebase 项目：`Maple` / `maple-684e2`
-- 线上地址：[https://maple-684e2.web.app](https://maple-684e2.web.app)
-- 发布规模：约 1.5 GB、9,145 个文件
-- 图片策略：Firebase 专用构建会把 `data-source/Resource/园艺/raw/` 下的来源图片复制到 `dist/`，并将图片地址切换为当前站点根路径
-
-Firebase 部署必须使用 `build:firebase`，普通 `npm run build` 只生成 CloudBase/外部图片资源模式的产物：
-
-```bash
-npm run build:firebase       # 构建 Web、数据、缩略图和原图发布目录
-npm run deploy:firebase      # 构建并部署到 Maple Firebase 项目
-```
-
-首次在其他机器上部署：
-
-```bash
-npm run firebase:login
-npm run firebase:projects
-cp .firebaserc.example .firebaserc
-# 编辑 .firebaserc，将 default 改成 Firebase 项目 ID
-npm run deploy:firebase
-```
+- 线上地址：[https://tanghuaizhe.github.io/maple/](https://tanghuaizhe.github.io/maple/)
+- 发布源：`main` 分支的 `.github/workflows/deploy-pages.yml`
+- 每次推送到 `main` 后，GitHub Actions（GitHub 自动化工作流）会执行数据检查、单元测试和生产构建，再部署 `dist/`
+- Pages 产物包含应用、JSON 数据及 `public/thumbs/` 中的 WebP 缩略图；约 1.1 GB 的来源原图不进入 Pages 产物
+- Pages 使用 480px/960px 缩略图独立运行，不依赖 Firebase 或 CloudBase
+- Microsoft Clarity（微软网站分析）已在 `index.html` 接入
 
 线上快速验证：
 
 ```bash
-curl -I -L 'https://maple-684e2.web.app/'
-curl -I -L 'https://maple-684e2.web.app/data/catalog.json'
+curl -I -L 'https://tanghuaizhe.github.io/maple/'
+curl -I -L 'https://tanghuaizhe.github.io/maple/data/catalog.json'
 ```
 
-Firebase 配置位于 [firebase.json](./firebase.json)，Firebase 模式环境变量位于 `.env.firebase`。原图复制由 `scripts/prepare-firebase-hosting.ts` 完成；`.firebaserc` 仅保存在本地，不提交到仓库。
+### 已下线的历史环境
 
-### 腾讯云 CloudBase（历史/备用）
+- Firebase Hosting：`https://maple-684e2.web.app`
+- 腾讯云 CloudBase：`https://cloud1-d0gq8e1gidc917363-1309536005.tcloudbaseapp.com`
 
-原腾讯云 CloudBase 静态托管配置仍保留，主要用于历史环境或回滚参考。当前环境 `cloud1-d0gq8e1gidc917363` 已进入隔离，不作为当前 Web 发布目标。
-
-```bash
-npm run build                            # 构建
-npm run deploy:cloudbase -- cloud1-d0gq8e1gidc917363 / dist
-```
-
-常用增量部署：
-
-```bash
-npm run deploy:cloudbase:app          # 构建并上传 index.html + assets
-npm run deploy:cloudbase:assets       # 只上传 dist/assets
-npm run deploy:cloudbase:data         # 只上传 dist/data
-npm run deploy:cloudbase:image-thumbs # 上传 dist/thumbs + dist/data/image-thumbs.json
-npm run deploy:cloudbase:thumbs       # 只上传 dist/thumbs
-npm run deploy:cloudbase:user-images  # 只上传原始 user-images 目录
-npm run deploy:cloudbase:source-images # 首次或新增时上传全部原始图片目录
-```
-
-生产构建只携带 `data/` 和 `thumbs/`，不会再次复制约 1 GB 的原图目录。生成或更新缩略图后，先运行 `npm run build`，再用 `npm run deploy:cloudbase:image-thumbs` 上传 `dist/thumbs` 和 `dist/data/image-thumbs.json`。首次部署或新增原图时，再运行 `npm run deploy:cloudbase:source-images`。
-
-#### 增量上传图片目录
-
-只新增或修改 `user-images` 图片时，可单独上传该目录，避免重传整套图片资产：
-
-```bash
-npm run deploy:cloudbase:user-images
-```
-
-#### 线上图片不显示排查流程
-
-如果本地图片正常、线上详情页不显示图片，按下面顺序排查：
-
-1. 确认线上图片文件是否存在：
-
-   ```bash
-   curl -I -L 'https://cloud1-d0gq8e1gidc917363-1309536005.tcloudbaseapp.com/user-images/{id}/01-example.webp'
-   ```
-
-   若返回 `404`，执行上面的 `user-images` 增量上传命令。
-
-2. 确认线上详情 JSON 已指向图片：
-
-   ```bash
-   curl -s 'https://cloud1-d0gq8e1gidc917363-1309536005.tcloudbaseapp.com/data/details/{id}.json' | rg 'user-images|public_user_paths|public_cover_path'
-   ```
-
-3. 如果图片 URL 已经返回 `200`，但页面仍不显示，多半是浏览器/CDN 缓存过旧的 `404`。检查 `src/App.jsx`：
-   - `shouldAppendCacheBust()` 必须包含 `user-images`
-   - `resolveRecordAssetPaths()` 的 `imageKeys` 必须包含 `public_user_paths`
-   - 更新 `DEPLOY_CACHE_BUST`，例如 `20260808-1`
-
-4. 重新构建并部署入口与资源：
-
-   ```bash
-   npm run build
-   tcb hosting deploy dist/assets /assets -e cloud1-d0gq8e1gidc917363
-   tmp_dir="$(mktemp -d)" && cp dist/index.html "$tmp_dir/" && tcb hosting deploy "$tmp_dir" / -e cloud1-d0gq8e1gidc917363 && rm -rf "$tmp_dir"
-   ```
-
-5. 验证线上入口和带版本参数的图片：
-
-   ```bash
-   curl -s -H 'Cache-Control: no-cache' 'https://cloud1-d0gq8e1gidc917363-1309536005.tcloudbaseapp.com/?probe=1' | rg 'assets/index-.*\.js'
-   curl -I -L 'https://cloud1-d0gq8e1gidc917363-1309536005.tcloudbaseapp.com/user-images/{id}/01-example.webp?v=20260808-1'
-   ```
-
-   若裸首页仍短暂返回旧 JS，可等待 CDN 刷新；必要时临时把新 JS 内容覆盖到旧的 `assets/index-*.js` 文件名。
+相关构建脚本和配置暂时保留，只用于历史追溯或显式回滚，不再作为线上发布目标。
 
 ## 微信小程序
 
@@ -198,9 +117,9 @@ npm run mini:dev     # 监听模式：修改源文件自动重编译，配合微
 
 小程序 Tab：流行 / 探索 / RHS 获奖 / 收藏
 
-小程序端也已切换到 Firebase Hosting：`mini/.env.development` 和 `mini/.env.production` 的数据、图片地址均为 `https://maple-684e2.web.app`。Firebase 只提供小程序运行时读取的 JSON 和图片资源，小程序包仍通过微信开发者工具上传和发布。
+小程序源码中的数据与图片地址已切换为 `https://tanghuaizhe.github.io/maple`，并使用 Pages 上的缩略图。已发布的小程序不会自动取得这项配置变更，仍需在微信开发者工具中重新构建、上传和发布。
 
-如果微信开发者工具开启了域名校验，需要将 `https://maple-684e2.web.app` 配置为小程序的合法 request 域名；本地开发可继续使用开发者工具的校验豁免。
+如果微信开发者工具开启了域名校验，需要将 `https://tanghuaizhe.github.io` 配置为小程序的合法 request 域名；本地开发可继续使用开发者工具的校验豁免。
 
 ### 小程序关键配置
 

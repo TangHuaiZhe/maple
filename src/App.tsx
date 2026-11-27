@@ -67,7 +67,8 @@ const DETAIL_GALLERY_PAGE_SIZE = 10;
 const SEARCH_ALL_VALUE = "__all__";
 const DEV_EDITOR_ENABLED = import.meta.env.DEV;
 const FAVORITES_STORAGE_KEY = "maple-favorites";
-const SEO_SITE_URL = (import.meta.env.VITE_SITE_URL || "https://maple-684e2.web.app").replace(/\/$/, "");
+const SEO_SITE_URL = (import.meta.env.VITE_SITE_URL || "https://tanghuaizhe.github.io/maple").replace(/\/$/, "");
+const THUMBNAIL_ONLY_MODE = import.meta.env.VITE_THUMBNAIL_ONLY === "1";
 type Strings = typeof UI_STRINGS.zh;
 type CatalogSection = [string, CultivarRecord[]];
 type ToggleFavorite = (id: string) => void;
@@ -86,6 +87,18 @@ function setHeadMeta(attribute: "name" | "property", key: string, value: string)
   element.content = value;
 }
 
+function resolveSiteUrl(value: string) {
+  if (/^(?:[a-z]+:)?\/\//i.test(value)) {
+    return value;
+  }
+
+  const siteBase = new URL(`${SEO_SITE_URL}/`);
+  const pathname = value.startsWith(siteBase.pathname)
+    ? value
+    : `${siteBase.pathname}${value.replace(/^\/+/, "")}`;
+  return new URL(pathname, siteBase.origin).toString();
+}
+
 function usePageMetadata({ title, description, image, type = "website" }: {
   title: string;
   description: string;
@@ -99,7 +112,7 @@ function usePageMetadata({ title, description, image, type = "website" }: {
     const pathname = location.pathname.startsWith(basePath)
       ? location.pathname.slice(basePath.length) || "/"
       : location.pathname;
-    const canonical = new URL(pathname, `${SEO_SITE_URL}/`).toString();
+    const canonical = resolveSiteUrl(pathname);
     document.title = title;
     setHeadMeta("name", "description", description);
     setHeadMeta("property", "og:type", type);
@@ -108,7 +121,7 @@ function usePageMetadata({ title, description, image, type = "website" }: {
     setHeadMeta("property", "og:description", description);
     setHeadMeta("property", "og:url", canonical);
     setHeadMeta("name", "twitter:card", image ? "summary_large_image" : "summary");
-    if (image) setHeadMeta("property", "og:image", new URL(image, `${SEO_SITE_URL}/`).toString());
+    if (image) setHeadMeta("property", "og:image", resolveSiteUrl(image));
 
     let link = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!link) {
@@ -123,6 +136,16 @@ function usePageMetadata({ title, description, image, type = "website" }: {
 function getCoverSourceLabel(sourceKey: string, locale: Locale = "zh") {
   const labels: Record<string, string> = UI_STRINGS[locale].coverSource;
   return labels[sourceKey] || UI_STRINGS.zh.coverSource.none;
+}
+
+function resolveDisplayImage(
+  imageUrl: string | null | undefined,
+  thumbnailManifest: ThumbnailManifest,
+  width: 480 | 960,
+) {
+  return resolveThumbnailUrl(imageUrl, thumbnailManifest, width, {
+    fallbackToOriginal: !THUMBNAIL_ONLY_MODE,
+  });
 }
 
 function FavoriteToggleButton({ active, onClick, strings, className = "" }: {
@@ -243,7 +266,7 @@ function CultivarCard({ item, prioritizeEditorialImage = false, strings, locale,
 }) {
   const description = getPreferredDescription(item, locale);
   const cover = getVisibleCover(item, { prioritizeEditorial: prioritizeEditorialImage });
-  const coverSrc = resolveThumbnailUrl(cover, thumbnailManifest, 480);
+  const coverSrc = resolveDisplayImage(cover, thumbnailManifest, 480);
   const coverSourceKey = getCoverSourceKey(item, cover);
   const coverSourceLabel = getCoverSourceLabel(coverSourceKey, locale);
 
@@ -256,7 +279,7 @@ function CultivarCard({ item, prioritizeEditorialImage = false, strings, locale,
         className="favorite-toggle-card"
       />
       <Link className="cultivar-visual" to={`/cultivar/${item.id}`}>
-        {cover ? (
+        {coverSrc ? (
           <img src={coverSrc || undefined} alt={item.display_name || item.canonical_name || "Maple cultivar"} loading="lazy" />
         ) : (
           <div className="image-fallback">{strings.common.noImage}</div>
@@ -693,12 +716,18 @@ function DetailPage({ records, locale, strings, favoriteSet, onToggleFavorite, t
   usePageMetadata({
     title: `${seoName}${seoChineseName}｜日本枫树品种百科`,
     description: seoDescription,
-    image: item ? getVisibleCover(item) : null,
+    image: item ? resolveDisplayImage(getVisibleCover(item), thumbnailManifest, 960) : null,
     type: "article",
   });
   const deferredSearchQuery = useDeferredValue(searchQuery);
-  const previewImages = item ? uniqueValues([getVisibleCover(item), ...getVisibleImagePaths(item)]) : [];
-  const galleryImages = item ? getVisibleImagePaths(item) : [];
+  const previewImages = item
+    ? uniqueValues([getVisibleCover(item), ...getVisibleImagePaths(item)])
+        .filter((imagePath) => Boolean(resolveDisplayImage(imagePath, thumbnailManifest, 960)))
+    : [];
+  const galleryImages = item
+    ? getVisibleImagePaths(item)
+        .filter((imagePath) => Boolean(resolveDisplayImage(imagePath, thumbnailManifest, 480)))
+    : [];
   const visibleGalleryImages = galleryImages.slice(0, visibleImageCount);
   const hasMoreGalleryImages = visibleGalleryImages.length < galleryImages.length;
   const devEditorText = locale === "en"
@@ -842,7 +871,7 @@ function DetailPage({ records, locale, strings, favoriteSet, onToggleFavorite, t
   const rhsEnglish = item.rhs_en || item.rhs;
   const rhsLabels = RHS_FIELD_LABELS[locale] || RHS_FIELD_LABELS.zh;
   const cover = getVisibleCover(item);
-  const coverSrc = resolveThumbnailUrl(cover, thumbnailManifest, 960);
+  const coverSrc = resolveDisplayImage(cover, thumbnailManifest, 960);
   const isFavorite = favoriteSet.has(item.id);
   const sizeSummary = getSizeSummary(rhs, rhsEnglish, locale);
   const detailTraits = getDetailTraits(item, locale, rhsLabels);
@@ -1114,11 +1143,13 @@ function DetailPage({ records, locale, strings, favoriteSet, onToggleFavorite, t
             </div>
           </div>
           <div className="detail-cover">
-            {cover ? (
+            {coverSrc ? (
               <button
                 type="button"
                 className="image-preview-trigger image-preview-trigger-cover"
-                onClick={() => openPreview(cover)}
+                onClick={() => {
+                  if (cover) openPreview(cover);
+                }}
                 aria-label={`${strings.common.imagePreviewHint}: ${item.display_name}`}
               >
                 <img src={coverSrc || undefined} alt={item.display_name || undefined} />
@@ -1262,7 +1293,7 @@ function DetailPage({ records, locale, strings, favoriteSet, onToggleFavorite, t
                     aria-label={`${strings.common.imagePreviewHint}: ${item.display_name} ${index + 1}`}
                   >
                     <img
-                      src={resolveThumbnailUrl(imagePath, thumbnailManifest, index === 0 ? 960 : 480) || undefined}
+                      src={resolveDisplayImage(imagePath, thumbnailManifest, index === 0 ? 960 : 480) || undefined}
                       alt={item.display_name || undefined}
                       loading="lazy"
                     />
@@ -1324,7 +1355,9 @@ function DetailPage({ records, locale, strings, favoriteSet, onToggleFavorite, t
 
       {previewIndex != null ? (
         <ImageLightbox
-          images={previewImages}
+          images={previewImages
+            .map((imagePath) => resolveDisplayImage(imagePath, thumbnailManifest, 960))
+            .filter((imagePath): imagePath is string => Boolean(imagePath))}
           activeIndex={previewIndex}
           title={item.display_name || item.canonical_name || "Maple cultivar"}
           subtitle={item.chinese_name}

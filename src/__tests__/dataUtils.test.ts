@@ -101,6 +101,17 @@ test("resolveThumbnailUrl falls back to the original image when a thumbnail is n
   );
 });
 
+test("resolveThumbnailUrl can omit originals when only deployed thumbnails are allowed", () => {
+  assert.equal(
+    resolveThumbnailUrl("/rhs-images/a/01.jpg?v=build", {}, 960, {
+      baseUrl: "/maple/",
+      cacheBust: "build",
+      fallbackToOriginal: false,
+    }),
+    null,
+  );
+});
+
 test("setRecordPrimaryCover stores normalized public image path", () => {
   const record = setRecordPrimaryCover({
     id: "acer-palmatum-kasagi-yama",
