@@ -4,7 +4,6 @@ import { fileURLToPath } from "node:url";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distRoot = path.join(repoRoot, "dist");
-const catalogPath = path.join(repoRoot, "public", "data", "catalog.json");
 const siteUrl = (process.env.VITE_SITE_URL || "https://tanghuaizhe.github.io/maple").replace(/\/$/, "");
 let activeSiteUrl = siteUrl;
 
@@ -25,7 +24,11 @@ interface SeoMetadata {
   description: string;
   pathname: string;
   image?: string;
+  imageAlt?: string;
   type?: "article" | "website";
+  robots?: string;
+  schemaType?: "CollectionPage" | "WebPage" | "WebSite";
+  aboutName?: string;
 }
 
 type ThumbnailManifest = Record<string, Partial<Record<"480" | "960", string>>>;
@@ -56,16 +59,69 @@ function absoluteUrl(value: string | undefined): string {
   return new URL(pathname, siteBase.origin).toString();
 }
 
-function pageHead({ title, description, pathname, image = "", type = "website" }: SeoMetadata): string {
+function jsonForHtml(value: unknown): string {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
+function structuredData(metadata: SeoMetadata, canonical: string, imageUrl: string): Record<string, unknown> {
+  const schemaType = metadata.schemaType || "WebPage";
+  const data: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": schemaType,
+    name: metadata.title,
+    description: metadata.description,
+    url: canonical,
+    inLanguage: ["zh-CN", "en"],
+  };
+
+  if (imageUrl) {
+    data.image = imageUrl;
+  }
+
+  if (metadata.aboutName) {
+    data.about = {
+      "@type": "Thing",
+      name: metadata.aboutName,
+    };
+  }
+
+  if (schemaType === "WebSite") {
+    data.potentialAction = {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: absoluteUrl("/catalog?q={search_term_string}"),
+      },
+      "query-input": "required name=search_term_string",
+    };
+  }
+
+  return data;
+}
+
+function pageHead(metadata: SeoMetadata): string {
+  const { title, description, pathname, image = "", type = "website" } = metadata;
   const canonical = absoluteUrl(pathname);
-  const imageTag = image ? `\n    <meta property="og:image" content="${escapeHtml(absoluteUrl(image))}" />` : "";
+  const imageUrl = image ? absoluteUrl(image) : "";
+  const imageAlt = metadata.imageAlt || title;
+  const robots = metadata.robots || "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1";
+  const imageTags = imageUrl ? `
+    <meta property="og:image" content="${escapeHtml(imageUrl)}" />
+    <meta property="og:image:alt" content="${escapeHtml(imageAlt)}" />
+    <meta name="twitter:image" content="${escapeHtml(imageUrl)}" />
+    <meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}" />` : "";
   return `    <link rel="canonical" href="${escapeHtml(canonical)}" />
+    <meta name="robots" content="${escapeHtml(robots)}" />
     <meta property="og:type" content="${type}" />
     <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content="Maple Atlas" />
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
-    <meta property="og:url" content="${escapeHtml(canonical)}" />${imageTag}
-    <meta name="twitter:card" content="summary_large_image" />`;
+    <meta property="og:url" content="${escapeHtml(canonical)}" />${imageTags}
+    <meta name="twitter:card" content="${imageUrl ? "summary_large_image" : "summary"}" />
+    <meta name="twitter:title" content="${escapeHtml(title)}" />
+    <meta name="twitter:description" content="${escapeHtml(description)}" />
+    <script id="seo-structured-data" type="application/ld+json">${jsonForHtml(structuredData(metadata, canonical, imageUrl))}</script>`;
 }
 
 function replaceSeoTags(html: string, metadata: SeoMetadata): string {
@@ -99,9 +155,9 @@ function staticPageMarkup({ title, description, heading, body }: SeoMetadata & {
   return `<main class="seo-fallback"><article><h1>${escapeHtml(heading)}</h1><p>${escapeHtml(body || description)}</p></article></main>`;
 }
 
-async function writePage(html: string, relativeDirectory: string, metadata: SeoMetadata, markup: string): Promise<void> {
+async function writePage(html: string, outputRoot: string, relativeDirectory: string, metadata: SeoMetadata, markup: string): Promise<void> {
   const output = replaceSeoTags(html, metadata).replace('<div id="root"></div>', `<div id="root">${markup}</div>`);
-  const target = path.join(distRoot, relativeDirectory, "index.html");
+  const target = path.join(outputRoot, relativeDirectory, "index.html");
   await fs.mkdir(path.dirname(target), { recursive: true });
   await fs.writeFile(target, output, "utf8");
 }
@@ -128,28 +184,37 @@ export async function generateSeoFiles({
   const normalizedBaseUrl = baseUrl.replace(/\/$/, "");
   const originalSiteUrl = activeSiteUrl;
   activeSiteUrl = normalizedBaseUrl;
+  const previewRecord = catalog.find((record) => record.id === "acer-palmatum-bloodgood")
+    || catalog.find((record) => record.cover_path && thumbnailManifest[record.cover_path]?.["960"]);
+  const previewImage = previewRecord?.cover_path
+    ? thumbnailManifest[previewRecord.cover_path]?.["960"] || ""
+    : "";
 
   const homeMetadata = {
     title: "日本枫树品种百科｜580+ 品种、养护与图片",
     description: "收录 580+ 日本枫树与槭树品种，提供中英文名称、叶色、株形、养护信息、图片与来源。",
     pathname: "/",
+    image: previewImage,
+    imageAlt: "日本枫树品种",
+    schemaType: "WebSite" as const,
   };
   await fs.writeFile(indexPath, replaceSeoTags(indexHtml, homeMetadata), "utf8");
 
   const routePages = [
     {
       directory: "catalog",
-      metadata: { title: "日本枫树品种目录｜按名称、叶色与株形浏览", description: "浏览日本枫树与槭树品种目录，支持中英文及拼音搜索。", pathname: "/catalog" },
+      metadata: { title: "日本枫树品种目录｜按名称、叶色与株形浏览", description: "浏览日本枫树与槭树品种目录，支持中英文及拼音搜索。", pathname: "/catalog", image: previewImage, imageAlt: "日本枫树品种", schemaType: "CollectionPage" as const },
       heading: "日本枫树品种目录",
     },
     {
       directory: "rhs-awards",
-      metadata: { title: "RHS 获奖日本枫树品种｜皇家园艺学会推荐", description: "浏览英国皇家园艺学会推荐的日本枫树品种及其图片和养护信息。", pathname: "/rhs-awards" },
+      metadata: { title: "RHS 获奖日本枫树品种｜皇家园艺学会推荐", description: "浏览英国皇家园艺学会推荐的日本枫树品种及其图片和养护信息。", pathname: "/rhs-awards", image: previewImage, imageAlt: "RHS 获奖日本枫树", schemaType: "CollectionPage" as const },
       heading: "RHS 获奖日本枫树品种",
     },
   ];
   await Promise.all(routePages.map(({ directory, metadata, heading }) => writePage(
     indexHtml,
+    output,
     directory,
     metadata,
     staticPageMarkup({ ...metadata, heading }),
@@ -164,12 +229,15 @@ export async function generateSeoFiles({
     const coverThumbnail = record.cover_path
       ? thumbnailManifest[record.cover_path]?.["960"] || ""
       : "";
-    return writePage(indexHtml, path.join("cultivar", record.id), {
+    return writePage(indexHtml, output, path.join("cultivar", record.id), {
       title,
       description,
       pathname: `/cultivar/${record.id}`,
       image: coverThumbnail,
+      imageAlt: `${name}${chineseName}`,
       type: "article",
+      schemaType: "WebPage",
+      aboutName: record.scientific_name || record.canonical_name,
     }, fallbackMarkup(record, coverThumbnail));
   }));
 

@@ -263,6 +263,10 @@ function staticDataAssetsPlugin() {
           { recursive: true },
         );
       }
+      await fs.copyFile(
+        path.join(appRoot, "public", "favicon.svg"),
+        path.join(outputRoot, "favicon.svg"),
+      );
     },
   };
 }
