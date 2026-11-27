@@ -11,7 +11,7 @@ Web 线上地址：[https://tanghuaizhe.github.io/maple/](https://tanghuaizhe.gi
 - **收藏** — 浏览器 / 小程序本地收藏（无需登录）
 - **品种详情** — 养护信息、多源图片画廊（RHS / Mr Maple / Herter / NCSU / Conifer Kingdom / JMAC）
 - **分享** — 小程序支持转发给好友和分享到朋友圈
-- **双语** — 中文 / 英文切换
+- **双语** — 首次访问按浏览器首选语言自动选择中文或英文，手动切换后记住用户选择
 
 ## 目录结构
 
@@ -86,6 +86,7 @@ npm run image:thumbs:write -- --covers-only # 只为目录封面生成小程序/
 - Pages 产物包含应用、JSON 数据及 `public/thumbs/` 中的 WebP 缩略图；约 1.1 GB 的来源原图不进入 Pages 产物
 - Pages 使用 480px/960px 缩略图独立运行，不依赖 Firebase 或 CloudBase
 - Microsoft Clarity（微软网站分析）已在 `index.html` 接入
+- 构建会为首页、目录、RHS 获奖页和 580 个详情页生成可直接抓取的 HTML、规范链接、社交元数据、JSON-LD（结构化数据）、`sitemap.xml`（站点地图）和 `robots.txt`（爬虫规则）
 
 线上快速验证：
 

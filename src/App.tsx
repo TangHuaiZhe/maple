@@ -56,8 +56,13 @@ import {
 import { resolveAwardSelections } from "./awardsUtils";
 import {
   DISCOVERY_VISIBILITY_STORAGE_KEY,
+  LOCALE_STORAGE_KEY,
+  detectBrowserLocale,
   readDiscoveryVisibility,
+  readLocalePreference,
+  readStoredLocalePreference,
   writeDiscoveryVisibility,
+  writeLocalePreference,
 } from "./preferences";
 import { BUILD_INFO } from "./buildInfo.generated";
 import type { AwardSelection, CultivarRecord, Locale, ThumbnailManifest } from "./types";
@@ -72,13 +77,19 @@ const THUMBNAIL_ONLY_MODE = import.meta.env.VITE_THUMBNAIL_ONLY === "1";
 type Strings = typeof UI_STRINGS.zh;
 type CatalogSection = [string, CultivarRecord[]];
 type ToggleFavorite = (id: string) => void;
+type SeoSchemaType = "CollectionPage" | "WebPage" | "WebSite";
 
 function getErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : "未知错误";
 }
 
-function setHeadMeta(attribute: "name" | "property", key: string, value: string) {
+function setHeadMeta(attribute: "name" | "property", key: string, value: string | null) {
   let element = document.head.querySelector(`meta[${attribute}="${key}"]`) as HTMLMetaElement | null;
+  if (!value) {
+    element?.remove();
+    return;
+  }
+
   if (!element) {
     element = document.createElement("meta");
     element.setAttribute(attribute, key);
@@ -99,11 +110,77 @@ function resolveSiteUrl(value: string) {
   return new URL(pathname, siteBase.origin).toString();
 }
 
-function usePageMetadata({ title, description, image, type = "website" }: {
+function buildStructuredData({
+  title,
+  description,
+  canonical,
+  image,
+  locale,
+  schemaType,
+  aboutName,
+}: {
+  title: string;
+  description: string;
+  canonical: string;
+  image?: string | null;
+  locale: Locale;
+  schemaType: SeoSchemaType;
+  aboutName?: string | null;
+}) {
+  const data: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": schemaType,
+    name: title,
+    description,
+    url: canonical,
+    inLanguage: locale === "zh" ? "zh-CN" : "en",
+  };
+
+  if (image) {
+    data.image = resolveSiteUrl(image);
+  }
+
+  if (aboutName) {
+    data.about = {
+      "@type": "Thing",
+      name: aboutName,
+    };
+  }
+
+  if (schemaType === "WebSite") {
+    data.potentialAction = {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: resolveSiteUrl("/catalog?q={search_term_string}"),
+      },
+      "query-input": "required name=search_term_string",
+    };
+  }
+
+  return data;
+}
+
+function usePageMetadata({
+  title,
+  description,
+  image,
+  imageAlt,
+  locale,
+  type = "website",
+  robots = "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+  schemaType = "WebPage",
+  aboutName,
+}: {
   title: string;
   description: string;
   image?: string | null;
+  imageAlt?: string | null;
+  locale: Locale;
   type?: "article" | "website";
+  robots?: string;
+  schemaType?: SeoSchemaType;
+  aboutName?: string | null;
 }) {
   const location = useLocation();
 
@@ -113,15 +190,23 @@ function usePageMetadata({ title, description, image, type = "website" }: {
       ? location.pathname.slice(basePath.length) || "/"
       : location.pathname;
     const canonical = resolveSiteUrl(pathname);
+    const resolvedImage = image ? resolveSiteUrl(image) : null;
     document.title = title;
     setHeadMeta("name", "description", description);
+    setHeadMeta("name", "robots", robots);
     setHeadMeta("property", "og:type", type);
-    setHeadMeta("property", "og:locale", "zh_CN");
+    setHeadMeta("property", "og:locale", locale === "zh" ? "zh_CN" : "en_US");
+    setHeadMeta("property", "og:site_name", "Maple Atlas");
     setHeadMeta("property", "og:title", title);
     setHeadMeta("property", "og:description", description);
     setHeadMeta("property", "og:url", canonical);
     setHeadMeta("name", "twitter:card", image ? "summary_large_image" : "summary");
-    if (image) setHeadMeta("property", "og:image", resolveSiteUrl(image));
+    setHeadMeta("property", "og:image", resolvedImage);
+    setHeadMeta("property", "og:image:alt", resolvedImage ? imageAlt || title : null);
+    setHeadMeta("name", "twitter:title", title);
+    setHeadMeta("name", "twitter:description", description);
+    setHeadMeta("name", "twitter:image", resolvedImage);
+    setHeadMeta("name", "twitter:image:alt", resolvedImage ? imageAlt || title : null);
 
     let link = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!link) {
@@ -130,7 +215,24 @@ function usePageMetadata({ title, description, image, type = "website" }: {
       document.head.appendChild(link);
     }
     link.href = canonical;
-  }, [description, image, location.pathname, title, type]);
+
+    let structuredData = document.head.querySelector("#seo-structured-data") as HTMLScriptElement | null;
+    if (!structuredData) {
+      structuredData = document.createElement("script");
+      structuredData.id = "seo-structured-data";
+      structuredData.type = "application/ld+json";
+      document.head.appendChild(structuredData);
+    }
+    structuredData.textContent = JSON.stringify(buildStructuredData({
+      title,
+      description,
+      canonical,
+      image,
+      locale,
+      schemaType,
+      aboutName,
+    })).replace(/</g, "\\u003c");
+  }, [aboutName, description, image, imageAlt, locale, location.pathname, robots, schemaType, title, type]);
 }
 
 function getCoverSourceLabel(sourceKey: string, locale: Locale = "zh") {
@@ -146,6 +248,14 @@ function resolveDisplayImage(
   return resolveThumbnailUrl(imageUrl, thumbnailManifest, width, {
     fallbackToOriginal: !THUMBNAIL_ONLY_MODE,
   });
+}
+
+function getSeoPreviewImage(records: CultivarRecord[], thumbnailManifest: ThumbnailManifest) {
+  const previewRecord = records.find((record) => record.id === "acer-palmatum-bloodgood")
+    || records.find((record) => getVisibleCover(record));
+  return previewRecord
+    ? resolveDisplayImage(getVisibleCover(previewRecord), thumbnailManifest, 960)
+    : null;
 }
 
 function FavoriteToggleButton({ active, onClick, strings, className = "" }: {
@@ -369,9 +479,18 @@ function RHSAwardPage({ records, strings, locale, favoriteSet, onToggleFavorite,
   onToggleFavorite: ToggleFavorite;
   thumbnailManifest: ThumbnailManifest;
 }) {
+  const previewImage = getSeoPreviewImage(records, thumbnailManifest);
   usePageMetadata({
-    title: "RHS 获奖日本枫树品种｜皇家园艺学会推荐",
-    description: "浏览英国皇家园艺学会推荐的日本枫树品种及其图片和养护信息。",
+    title: locale === "en"
+      ? "RHS Award-Winning Japanese Maples | Maple Atlas"
+      : "RHS 获奖日本枫树品种｜皇家园艺学会推荐",
+    description: locale === "en"
+      ? "Explore Japanese maple cultivars recognized by the Royal Horticultural Society, with photos and growing information."
+      : "浏览英国皇家园艺学会推荐的日本枫树品种及其图片和养护信息。",
+    image: previewImage,
+    imageAlt: locale === "en" ? "RHS award-winning Japanese maple" : "RHS 获奖日本枫树",
+    locale,
+    schemaType: "CollectionPage",
   });
   const [awardRecords, setAwardRecords] = useState<AwardSelection[]>([]);
   const resolvedSelections = resolveAwardSelections({ records, awardRecords });
@@ -550,11 +669,22 @@ function HomePage({ records, strings, locale, favoriteSet, onToggleFavorite, thu
 }) {
   const location = useLocation();
   const isCatalogRoute = location.pathname.endsWith("/catalog");
+  const previewImage = getSeoPreviewImage(records, thumbnailManifest);
   usePageMetadata({
-    title: isCatalogRoute ? "日本枫树品种目录｜按名称、叶色与株形浏览" : "日本枫树品种百科｜580+ 品种、养护与图片",
-    description: isCatalogRoute
-      ? "浏览日本枫树与槭树品种目录，支持中英文及拼音搜索。"
-      : "收录 580+ 日本枫树与槭树品种，提供中英文名称、叶色、株形、养护信息、图片与来源。",
+    title: locale === "en"
+      ? (isCatalogRoute ? "Japanese Maple Cultivar Catalog | Maple Atlas" : "Japanese Maple Encyclopedia | 580+ Cultivars")
+      : (isCatalogRoute ? "日本枫树品种目录｜按名称、叶色与株形浏览" : "日本枫树品种百科｜580+ 品种、养护与图片"),
+    description: locale === "en"
+      ? (isCatalogRoute
+          ? "Browse Japanese maple cultivars by name, foliage color, and growth habit. Search in English, Chinese, or pinyin."
+          : "Explore 580+ Japanese maple cultivars with names, foliage colors, growth habits, care information, photos, and sources.")
+      : (isCatalogRoute
+          ? "浏览日本枫树与槭树品种目录，支持中英文及拼音搜索。"
+          : "收录 580+ 日本枫树与槭树品种，提供中英文名称、叶色、株形、养护信息、图片与来源。"),
+    image: previewImage,
+    imageAlt: locale === "en" ? "Japanese maple cultivar" : "日本枫树品种",
+    locale,
+    schemaType: isCatalogRoute ? "CollectionPage" : "WebSite",
   });
   const navigate = useNavigate();
   const initialQuery = new URLSearchParams(location.search).get("q") || "";
@@ -637,8 +767,10 @@ function FavoritesPage({ records, strings, locale, onToggleFavorite, thumbnailMa
   thumbnailManifest: ThumbnailManifest;
 }) {
   usePageMetadata({
-    title: "我的收藏｜日本枫树品种百科",
-    description: "查看本设备收藏的日本枫树品种。",
+    title: locale === "en" ? "My Favorites | Maple Atlas" : "我的收藏｜日本枫树品种百科",
+    description: locale === "en" ? "View Japanese maple cultivars saved on this device." : "查看本设备收藏的日本枫树品种。",
+    locale,
+    robots: "noindex,follow",
   });
   if (!records.length) {
     return (
@@ -709,15 +841,24 @@ function DetailPage({ records, locale, strings, favoriteSet, onToggleFavorite, t
   const [compressUploads, setCompressUploads] = useState(true);
   const [coverSavePath, setCoverSavePath] = useState("");
   const [imageActionPath, setImageActionPath] = useState("");
-  const seoName = item?.display_name || item?.canonical_name || "日本枫树品种";
-  const seoChineseName = item?.chinese_name ? `（${item.chinese_name}）` : "";
-  const seoDescription = summarizeText(item ? getPreferredDescription(item, "zh") : "", "zh")
-    || `${seoName}${seoChineseName}的叶色、株形、图片与养护信息。`;
+  const seoName = item?.display_name || item?.canonical_name || (locale === "en" ? "Japanese maple cultivar" : "日本枫树品种");
+  const seoChineseName = locale === "zh" && item?.chinese_name ? `（${item.chinese_name}）` : "";
+  const seoDescription = item
+    ? summarizeText(getPreferredDescription(item, locale), locale)
+    : (locale === "en"
+        ? `${seoName} foliage, growth habit, photos, and care information.`
+        : `${seoName}${seoChineseName}的叶色、株形、图片与养护信息。`);
   usePageMetadata({
-    title: `${seoName}${seoChineseName}｜日本枫树品种百科`,
+    title: locale === "en"
+      ? `${seoName} | Japanese Maple Encyclopedia`
+      : `${seoName}${seoChineseName}｜日本枫树品种百科`,
     description: seoDescription,
     image: item ? resolveDisplayImage(getVisibleCover(item), thumbnailManifest, 960) : null,
+    imageAlt: `${seoName}${seoChineseName}`,
+    locale,
     type: "article",
+    schemaType: "WebPage",
+    aboutName: item?.scientific_name || item?.canonical_name,
   });
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const previewImages = item
@@ -1375,7 +1516,7 @@ export default function App() {
   const [thumbnailManifest, setThumbnailManifest] = useState<ThumbnailManifest>({});
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [error, setError] = useState("");
-  const [locale, setLocale] = useState<Locale>("zh");
+  const [locale, setLocale] = useState<Locale>(() => readLocalePreference());
   const [favoriteIds, setFavoriteIds] = useState(() => readFavoriteIds());
   const [showDiscoveryCultivars, setShowDiscoveryCultivars] = useState(() => readDiscoveryVisibility());
   const favoriteSet = useMemo(() => new Set(favoriteIds), [favoriteIds]);
@@ -1389,6 +1530,10 @@ export default function App() {
   }, [showDiscoveryCultivars]);
 
   useEffect(() => {
+    document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
+  }, [locale]);
+
+  useEffect(() => {
     function handleStorage(event: StorageEvent) {
       if (event.key === FAVORITES_STORAGE_KEY) {
         setFavoriteIds(readFavoriteIds());
@@ -1397,11 +1542,26 @@ export default function App() {
 
       if (event.key === DISCOVERY_VISIBILITY_STORAGE_KEY) {
         setShowDiscoveryCultivars(readDiscoveryVisibility());
+        return;
+      }
+
+      if (event.key === LOCALE_STORAGE_KEY && (event.newValue === "zh" || event.newValue === "en")) {
+        setLocale(event.newValue);
+      }
+    }
+
+    function handleLanguageChange() {
+      if (!readStoredLocalePreference()) {
+        setLocale(detectBrowserLocale());
       }
     }
 
     window.addEventListener("storage", handleStorage);
-    return () => window.removeEventListener("storage", handleStorage);
+    window.addEventListener("languagechange", handleLanguageChange);
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      window.removeEventListener("languagechange", handleLanguageChange);
+    };
   }, []);
 
   function toggleFavorite(id: string) {
@@ -1410,6 +1570,11 @@ export default function App() {
         ? current.filter((item) => item !== id)
         : [id, ...current]
     ));
+  }
+
+  function selectLocale(nextLocale: Locale) {
+    setLocale(nextLocale);
+    writeLocalePreference(nextLocale);
   }
 
   useEffect(() => {
@@ -1462,14 +1627,16 @@ export default function App() {
             <button
               type="button"
               className={locale === "zh" ? "active" : ""}
-              onClick={() => setLocale("zh")}
+              onClick={() => selectLocale("zh")}
+              aria-pressed={locale === "zh"}
             >
               {UI_STRINGS.zh.localeName}
             </button>
             <button
               type="button"
               className={locale === "en" ? "active" : ""}
-              onClick={() => setLocale("en")}
+              onClick={() => selectLocale("en")}
+              aria-pressed={locale === "en"}
             >
               {UI_STRINGS.en.localeName}
             </button>
