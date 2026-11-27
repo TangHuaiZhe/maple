@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distRoot = path.join(repoRoot, "dist");
 const catalogPath = path.join(repoRoot, "public", "data", "catalog.json");
-const siteUrl = (process.env.VITE_SITE_URL || "https://maple-684e2.web.app").replace(/\/$/, "");
+const siteUrl = (process.env.VITE_SITE_URL || "https://tanghuaizhe.github.io/maple").replace(/\/$/, "");
 let activeSiteUrl = siteUrl;
 
 interface SeoRecord {
@@ -28,6 +28,8 @@ interface SeoMetadata {
   type?: "article" | "website";
 }
 
+type ThumbnailManifest = Record<string, Partial<Record<"480" | "960", string>>>;
+
 function escapeHtml(value: unknown): string {
   return String(value || "")
     .replace(/&/g, "&amp;")
@@ -45,7 +47,13 @@ function summarize(value: unknown, maxLength = 170): string {
 
 function absoluteUrl(value: string | undefined): string {
   if (!value) return "";
-  return new URL(value, `${activeSiteUrl}/`).toString();
+  if (/^(?:[a-z]+:)?\/\//i.test(value)) return value;
+
+  const siteBase = new URL(`${activeSiteUrl}/`);
+  const pathname = value.startsWith(siteBase.pathname)
+    ? value
+    : `${siteBase.pathname}${value.replace(/^\/+/, "")}`;
+  return new URL(pathname, siteBase.origin).toString();
 }
 
 function pageHead({ title, description, pathname, image = "", type = "website" }: SeoMetadata): string {
@@ -68,11 +76,13 @@ function replaceSeoTags(html: string, metadata: SeoMetadata): string {
     .replace("<!-- seo:generated -->", head);
 }
 
-function fallbackMarkup(record: SeoRecord): string {
+function fallbackMarkup(record: SeoRecord, imagePath = ""): string {
   const name = record.display_name || record.canonical_name || record.id;
   const scientificName = record.scientific_name || record.canonical_name || "";
   const description = summarize(record.preferred_description, 420);
-  const image = record.cover_path ? `<img src="${escapeHtml(record.cover_path)}" alt="${escapeHtml(`${name} 日本枫树品种`)}" />` : "";
+  const image = imagePath
+    ? `<img src="${escapeHtml(absoluteUrl(imagePath))}" alt="${escapeHtml(`${name} 日本枫树品种`)}" />`
+    : "";
   return `<main class="seo-fallback">
       <article>
         <h1>${escapeHtml(name)}${record.chinese_name ? `（${escapeHtml(record.chinese_name)}）` : ""}</h1>
@@ -80,7 +90,7 @@ function fallbackMarkup(record: SeoRecord): string {
         ${record.top_category || record.web_group ? `<p>${escapeHtml([record.top_category, record.web_group].filter(Boolean).join(" · "))}</p>` : ""}
         ${image}
         ${description ? `<p>${escapeHtml(description)}</p>` : ""}
-        <p><a href="/catalog">浏览全部日本枫树品种</a></p>
+        <p><a href="${escapeHtml(absoluteUrl("/catalog"))}">浏览全部日本枫树品种</a></p>
       </article>
     </main>`;
 }
@@ -107,8 +117,14 @@ export async function generateSeoFiles({
 }: { root?: string; output?: string; baseUrl?: string } = {}): Promise<{ cultivarCount: number; sitemapCount: number }> {
   const indexPath = path.join(output, "index.html");
   const catalogFile = path.join(root, "public", "data", "catalog.json");
-  const [indexHtml, catalogRaw] = await Promise.all([fs.readFile(indexPath, "utf8"), fs.readFile(catalogFile, "utf8")]);
+  const thumbnailManifestFile = path.join(root, "public", "data", "image-thumbs.json");
+  const [indexHtml, catalogRaw, thumbnailManifestRaw] = await Promise.all([
+    fs.readFile(indexPath, "utf8"),
+    fs.readFile(catalogFile, "utf8"),
+    fs.readFile(thumbnailManifestFile, "utf8"),
+  ]);
   const catalog = JSON.parse(catalogRaw) as SeoRecord[];
+  const thumbnailManifest = JSON.parse(thumbnailManifestRaw) as ThumbnailManifest;
   const normalizedBaseUrl = baseUrl.replace(/\/$/, "");
   const originalSiteUrl = activeSiteUrl;
   activeSiteUrl = normalizedBaseUrl;
@@ -145,17 +161,20 @@ export async function generateSeoFiles({
     const title = `${name}${chineseName}｜日本枫树品种百科`;
     const description = summarize(record.preferred_description)
       || `${name}${chineseName}的叶色、株形、图片与养护信息。`;
+    const coverThumbnail = record.cover_path
+      ? thumbnailManifest[record.cover_path]?.["960"] || ""
+      : "";
     return writePage(indexHtml, path.join("cultivar", record.id), {
       title,
       description,
       pathname: `/cultivar/${record.id}`,
-      image: record.cover_path || "",
+      image: coverThumbnail,
       type: "article",
-    }, fallbackMarkup(record));
+    }, fallbackMarkup(record, coverThumbnail));
   }));
 
   const urls = ["/", "/catalog", "/rhs-awards", ...catalog.map((record) => `/cultivar/${record.id}`)];
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${xmlEscape(new URL(url, `${normalizedBaseUrl}/`).toString())}</loc></url>`).join("\n")}\n</urlset>\n`;
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${xmlEscape(absoluteUrl(url))}</loc></url>`).join("\n")}\n</urlset>\n`;
   await fs.writeFile(path.join(output, "sitemap.xml"), sitemap, "utf8");
   await fs.writeFile(path.join(output, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${normalizedBaseUrl}/sitemap.xml\n`, "utf8");
 

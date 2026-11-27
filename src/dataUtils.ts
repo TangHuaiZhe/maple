@@ -157,7 +157,7 @@ export function resolveThumbnailUrl(
   const thumbnailPath = thumbnailManifest?.[publicPath]?.[width];
 
   if (!thumbnailPath) {
-    return imageUrl;
+    return options.fallbackToOriginal === false ? null : imageUrl;
   }
 
   return resolveAssetUrl(thumbnailPath, options);

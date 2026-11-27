@@ -90,6 +90,7 @@ export interface StorageLike {
 export interface AssetUrlOptions {
   baseUrl?: string;
   cacheBust?: string;
+  fallbackToOriginal?: boolean;
 }
 
 export interface DevRecordPayload {
