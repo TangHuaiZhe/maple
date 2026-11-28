@@ -179,6 +179,181 @@ textarea {
   color: white;
 }
 
+.account-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 248, 236, 0.92);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.account-trigger:hover,
+.account-trigger:focus-visible {
+  color: var(--text);
+  border-color: rgba(152, 55, 38, 0.35);
+}
+
+.account-trigger-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #a99475;
+  box-shadow: 0 0 0 4px rgba(169, 148, 117, 0.16);
+}
+
+.account-trigger.signed-in .account-trigger-dot {
+  background: #66804d;
+  box-shadow: 0 0 0 4px rgba(102, 128, 77, 0.16);
+}
+
+.account-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(39, 27, 18, 0.48);
+  backdrop-filter: blur(10px);
+}
+
+.account-modal {
+  width: min(100%, 520px);
+  max-height: calc(100vh - 40px);
+  overflow: auto;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 28px;
+  background: var(--panel-strong);
+  box-shadow: 0 30px 80px rgba(47, 33, 20, 0.28);
+}
+
+.account-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.account-modal-head h2 {
+  margin: 0;
+  font-size: 1.65rem;
+}
+
+.account-close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.68);
+  color: var(--muted);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.account-panel {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.account-panel p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.account-form label {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.account-form input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  color: var(--text);
+}
+
+.account-form input:focus {
+  outline: 3px solid rgba(152, 55, 38, 0.15);
+  border-color: var(--accent);
+}
+
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.account-primary,
+.account-secondary {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.account-primary {
+  border: 0;
+  background: linear-gradient(135deg, var(--accent), #c96e2d);
+  color: white;
+}
+
+.account-secondary {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+}
+
+.account-primary:disabled,
+.account-secondary:disabled {
+  cursor: wait;
+  opacity: 0.62;
+}
+
+.account-sync-status {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(169, 148, 117, 0.12);
+}
+
+.account-sync-status.synced {
+  background: rgba(102, 128, 77, 0.12);
+  color: var(--forest);
+}
+
+.account-sync-status.offline,
+.account-message.error {
+  background: rgba(152, 55, 38, 0.1);
+  color: var(--accent);
+}
+
+.account-message {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  line-height: 1.55;
+}
+
+.account-message.success {
+  background: rgba(102, 128, 77, 0.12);
+  color: var(--forest);
+}
+
 /* ===========================
    4. Page Shell & Panel Cards
    =========================== */
@@ -1410,8 +1585,17 @@ textarea {
     align-self: flex-start;
   }
 
+  .account-trigger {
+    align-self: flex-start;
+  }
+
   .locale-switch {
     align-self: flex-end;
+  }
+
+  .account-modal {
+    padding: 22px;
+    border-radius: 22px;
   }
 
   .atlas-hero,

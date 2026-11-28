@@ -13,6 +13,12 @@
     <!-- seo:generated -->
     <script type="text/javascript">
       (function (c, l, a, r, i, t, y) {
+        var query = new URLSearchParams(c.location.search);
+        var authCallback = query.has("code")
+          || query.has("token_hash")
+          || query.has("error_description")
+          || /access_token=|refresh_token=|error_description=/.test(c.location.hash);
+        if (authCallback) return;
         c[a] =
           c[a] ||
           function () {

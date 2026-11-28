@@ -1,5 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import type { ChangeEvent, KeyboardEvent, MouseEvent } from "react";
+import type { ChangeEvent, FormEvent, KeyboardEvent, MouseEvent } from "react";
+import type { Session } from "@supabase/supabase-js";
 import {
   Link,
   Navigate,
@@ -65,7 +66,17 @@ import {
   writeLocalePreference,
 } from "./preferences";
 import { BUILD_INFO } from "./buildInfo.generated";
-import type { AwardSelection, CultivarRecord, Locale, ThumbnailManifest } from "./types";
+import {
+  cloud,
+  deleteCloudFavorite,
+  listCloudFavorites,
+  onSessionChange,
+  saveCloudFavorite,
+  sendLoginLink,
+  signOut,
+} from "./cloud";
+import { FavoriteSync, type FavoriteSyncStatus } from "./favoriteSync";
+import type { AwardSelection, CultivarRecord, Locale, StorageLike, ThumbnailManifest } from "./types";
 
 const PAGE_SIZE = 96;
 const DETAIL_GALLERY_PAGE_SIZE = 10;
@@ -79,8 +90,161 @@ type CatalogSection = [string, CultivarRecord[]];
 type ToggleFavorite = (id: string) => void;
 type SeoSchemaType = "CollectionPage" | "WebPage" | "WebSite";
 
+const SAFE_LOCAL_STORAGE: StorageLike = {
+  getItem(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  },
+  setItem(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch {}
+  },
+};
+
 function getErrorMessage(error: unknown): string {
   return error instanceof Error ? error.message : "未知错误";
+}
+
+function AccountDialog({
+  locale,
+  open,
+  session,
+  syncStatus,
+  onClose,
+  onLogin,
+  onSignOut,
+  onSync,
+}: {
+  locale: Locale;
+  open: boolean;
+  session: Session | null;
+  syncStatus: FavoriteSyncStatus;
+  onClose: () => void;
+  onLogin: (email: string) => Promise<void>;
+  onSignOut: () => Promise<void>;
+  onSync: () => void;
+}) {
+  const strings = UI_STRINGS[locale].account;
+  const [email, setEmail] = useState("");
+  const [pending, setPending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!open) {
+      return undefined;
+    }
+    const handleKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose, open]);
+
+  if (!open) {
+    return null;
+  }
+
+  const statusText = syncStatus === "syncing"
+    ? strings.syncing
+    : syncStatus === "synced"
+      ? strings.synced
+      : syncStatus === "offline"
+        ? strings.offline
+        : strings.local;
+
+  async function handleLogin(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPending(true);
+    setSent(false);
+    setError("");
+    try {
+      await onLogin(email.trim());
+      setSent(true);
+    } catch (loginError) {
+      setError(getErrorMessage(loginError));
+    } finally {
+      setPending(false);
+    }
+  }
+
+  async function handleSignOut() {
+    setPending(true);
+    setError("");
+    try {
+      await onSignOut();
+    } catch (signOutError) {
+      setError(getErrorMessage(signOutError));
+    } finally {
+      setPending(false);
+    }
+  }
+
+  return (
+    <div
+      className="account-modal-backdrop"
+      role="presentation"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) {
+          onClose();
+        }
+      }}
+    >
+      <section className="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-title">
+        <div className="account-modal-head">
+          <div>
+            <p className="eyebrow">Maple Atlas</p>
+            <h2 id="account-title">{strings.title}</h2>
+          </div>
+          <button type="button" className="account-close" onClick={onClose} aria-label={strings.close}>×</button>
+        </div>
+
+        {session ? (
+          <div className="account-panel">
+            <p>{strings.signedInAs}：<strong data-clarity-mask="true">{session.user.email}</strong></p>
+            <p className={`account-sync-status ${syncStatus}`}>{statusText}</p>
+            <div className="account-actions">
+              <button type="button" className="account-primary" onClick={onSync} disabled={syncStatus === "syncing"}>
+                {strings.syncNow}
+              </button>
+              <button type="button" className="account-secondary" onClick={handleSignOut} disabled={pending}>
+                {strings.signOut}
+              </button>
+            </div>
+          </div>
+        ) : cloud ? (
+          <form className="account-panel account-form" onSubmit={handleLogin}>
+            <p>{strings.signedOutText}</p>
+            <label htmlFor="account-email">{strings.emailLabel}</label>
+            <input
+              id="account-email"
+              type="email"
+              autoComplete="email"
+              data-clarity-mask="true"
+              placeholder={strings.emailPlaceholder}
+              required
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+            />
+            <button type="submit" className="account-primary" disabled={pending}>
+              {pending ? strings.sending : strings.sendLink}
+            </button>
+            {sent ? <p className="account-message success" role="status">{strings.linkSent}</p> : null}
+          </form>
+        ) : (
+          <div className="account-panel"><p>{strings.unavailable}</p></div>
+        )}
+
+        {error ? <p className="account-message error" role="alert">{error}</p> : null}
+      </section>
+    </div>
+  );
 }
 
 function setHeadMeta(attribute: "name" | "property", key: string, value: string | null) {
@@ -1517,13 +1681,58 @@ export default function App() {
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [error, setError] = useState("");
   const [locale, setLocale] = useState<Locale>(() => readLocalePreference());
-  const [favoriteIds, setFavoriteIds] = useState(() => readFavoriteIds());
+  const [localFavoriteIds, setLocalFavoriteIds] = useState(() => readFavoriteIds());
+  const [cloudFavoriteIds, setCloudFavoriteIds] = useState<string[]>([]);
+  const [session, setSession] = useState<Session | null>(null);
+  const [syncStatus, setSyncStatus] = useState<FavoriteSyncStatus>("idle");
+  const [accountOpen, setAccountOpen] = useState(false);
   const [showDiscoveryCultivars, setShowDiscoveryCultivars] = useState(() => readDiscoveryVisibility());
+  const favoriteSyncRef = useRef<FavoriteSync | null>(null);
+  if (!favoriteSyncRef.current && cloud) {
+    favoriteSyncRef.current = new FavoriteSync(
+      {
+        list: listCloudFavorites,
+        add: saveCloudFavorite,
+        delete: deleteCloudFavorite,
+      },
+      SAFE_LOCAL_STORAGE,
+      setCloudFavoriteIds,
+      setSyncStatus,
+    );
+  }
+  const favoriteIds = session ? cloudFavoriteIds : localFavoriteIds;
   const favoriteSet = useMemo(() => new Set(favoriteIds), [favoriteIds]);
 
   useEffect(() => {
-    writeFavoriteIds(favoriteIds);
-  }, [favoriteIds]);
+    writeFavoriteIds(localFavoriteIds);
+  }, [localFavoriteIds]);
+
+  useEffect(() => onSessionChange((nextSession) => {
+    setSession(nextSession);
+    const favoriteSync = favoriteSyncRef.current;
+    if (nextSession && favoriteSync) {
+      const anonymousFavorites = readFavoriteIds();
+      void favoriteSync.start(nextSession.user.id, anonymousFavorites);
+      if (anonymousFavorites.length) {
+        writeFavoriteIds([]);
+        setLocalFavoriteIds([]);
+      }
+      return;
+    }
+    favoriteSync?.stop();
+    setCloudFavoriteIds([]);
+    setLocalFavoriteIds(readFavoriteIds());
+  }), []);
+
+  useEffect(() => {
+    const retrySync = () => {
+      if (session) {
+        void favoriteSyncRef.current?.retry();
+      }
+    };
+    window.addEventListener("online", retrySync);
+    return () => window.removeEventListener("online", retrySync);
+  }, [session]);
 
   useEffect(() => {
     writeDiscoveryVisibility(showDiscoveryCultivars);
@@ -1536,7 +1745,7 @@ export default function App() {
   useEffect(() => {
     function handleStorage(event: StorageEvent) {
       if (event.key === FAVORITES_STORAGE_KEY) {
-        setFavoriteIds(readFavoriteIds());
+        setLocalFavoriteIds(readFavoriteIds());
         return;
       }
 
@@ -1565,10 +1774,16 @@ export default function App() {
   }, []);
 
   function toggleFavorite(id: string) {
-    setFavoriteIds((current) => (
-      current.includes(id)
-        ? current.filter((item) => item !== id)
-        : [id, ...current]
+    if (session && favoriteSyncRef.current) {
+      if (favoriteSet.has(id)) {
+        favoriteSyncRef.current.remove(id);
+      } else {
+        favoriteSyncRef.current.add(id);
+      }
+      return;
+    }
+    setLocalFavoriteIds((current) => (
+      current.includes(id) ? current.filter((item) => item !== id) : [id, ...current]
     ));
   }
 
@@ -1623,6 +1838,16 @@ export default function App() {
             />
             <span>{strings.common.discoveryToggle}</span>
           </label>
+          <button
+            type="button"
+            className={`account-trigger ${session ? "signed-in" : ""}`.trim()}
+            onClick={() => setAccountOpen(true)}
+            aria-expanded={accountOpen}
+            aria-haspopup="dialog"
+          >
+            <span className="account-trigger-dot" aria-hidden="true" />
+            {session ? strings.account.signedIn : strings.account.open}
+          </button>
           <div className="locale-switch" role="group" aria-label={locale === "en" ? "Language Switch" : "语言切换"}>
             <button
               type="button"
@@ -1711,6 +1936,17 @@ export default function App() {
           )}
         />
       </Routes>
+
+      <AccountDialog
+        locale={locale}
+        open={accountOpen}
+        session={session}
+        syncStatus={syncStatus}
+        onClose={() => setAccountOpen(false)}
+        onLogin={sendLoginLink}
+        onSignOut={signOut}
+        onSync={() => { void favoriteSyncRef.current?.retry(); }}
+      />
 
       <footer className="site-footer">
         <span>{BUILD_INFO.version} ({BUILD_INFO.commit})</span>

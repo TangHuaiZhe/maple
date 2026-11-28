@@ -8,7 +8,7 @@ Web 线上地址：[https://tanghuaizhe.github.io/maple/](https://tanghuaizhe.gi
 
 - **品种目录（探索）** — 580 个品种随机浏览，有图优先，支持下拉刷新重新打乱，中英文搜索（含拼音）
 - **RHS 获奖** — 29 个英国皇家园艺学会推荐品种，分页加载
-- **收藏** — 浏览器 / 小程序本地收藏（无需登录）
+- **收藏与登录** — 未登录时保存在本机；Web 端可用邮箱免密码登录，并在不同设备间同步收藏
 - **品种详情** — 养护信息、多源图片画廊（RHS / Mr Maple / Herter / NCSU / Conifer Kingdom / JMAC）
 - **分享** — 小程序支持转发给好友和分享到朋友圈
 - **双语** — 首次访问按浏览器首选语言自动选择中文或英文，手动切换后记住用户选择
@@ -67,6 +67,18 @@ npm run image:audit  # 审计图片体积、超大文件、未引用图片
 npm run image:thumbs # 预览缩略图生成计划（dry-run，不写文件）
 npm run image:thumbs:write # 生成 public/thumbs 下的 WebP 缩略图
 ```
+
+## Web 登录与收藏同步
+
+Web 端使用 Supabase（托管数据库与认证服务）的邮箱登录链接，不保存密码。公开项目地址和 publishable key（公开发布密钥）位于 `supabase.public.json`；该密钥会进入浏览器代码，不能替换为 `service_role` 或其他私钥。
+
+- 登录回调地址：`https://tanghuaizhe.github.io/maple/`
+- 收藏表迁移：`supabase/migrations/202611280001_maple_favorites.sql`
+- 数据库启用 RLS（行级安全策略），登录用户只能读取、添加和删除自己的收藏
+- 旧的浏览器收藏会在首次登录后迁移到该账户；断网操作保留在按用户隔离的本地队列，联网后自动重试
+- 本地开发可使用 `http://localhost`；邮件链接必须返回允许列表中的 HTTPS 线上地址或已配置的本地地址
+
+如需更换 Supabase 项目，可设置 `VITE_SUPABASE_URL` 和 `VITE_SUPABASE_PUBLISHABLE_KEY` 覆盖公开配置。两者必须来自同一项目。
 
 缩略图默认生成 `w480`、`w960` 两档 WebP 到 `public/thumbs/{source-dir}/{cultivar-id}/{file-base}-w{width}.webp`。默认只处理 `public/data/` 引用到的图片，并跳过小于 250 KB 的非封面源图。常用增量生成：
 
