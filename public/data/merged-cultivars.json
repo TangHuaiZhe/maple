@@ -15346,10 +15346,16 @@
       "public_ncsu_paths": [],
       "public_conifer_paths": [],
       "public_jmac_paths": [],
-      "public_user_paths": [],
-      "public_cover_path": null,
-      "public_paths": [],
-      "public_count": 0
+      "public_user_paths": [
+        "/user-images/acer-palmatum-beni-chidori/01-beni-chidori-tree.jpg",
+        "/user-images/acer-palmatum-beni-chidori/02-beni-chidori-leaves.jpg"
+      ],
+      "public_cover_path": "/user-images/acer-palmatum-beni-chidori/01-beni-chidori-tree.jpg",
+      "public_paths": [
+        "/user-images/acer-palmatum-beni-chidori/01-beni-chidori-tree.jpg",
+        "/user-images/acer-palmatum-beni-chidori/02-beni-chidori-leaves.jpg"
+      ],
+      "public_count": 2
     },
     "sources": [
       {
@@ -15457,7 +15463,37 @@
     "descriptions_zh": {
       "preferred": "这是一个日本品种，属于春季亮粉红至红色叶的日本枫类型之一，与广受欢迎的 'Corallinum' 相似。 新叶萌发时为深粉红红色，随后转为橙红色，并带黄色叶脉和叶缘，夏季则变为中绿色。 秋色为猩红色。 新梢和叶柄为红色。 叶片较小，5 至 7 裂，中度深裂。 'Beni chidori' 生长缓慢，高约 10 英尺（3 米），非常适合盆景和容器栽培。 其名称意为“红千鸟”。"
     },
-    "has_mrmaple": false
+    "has_mrmaple": false,
+    "user_images": [
+      "Resource/园艺/raw/user-images/acer-palmatum-beni-chidori/01-beni-chidori-tree.jpg",
+      "Resource/园艺/raw/user-images/acer-palmatum-beni-chidori/02-beni-chidori-leaves.jpg"
+    ],
+    "image_attributions": [
+      {
+        "path": "/user-images/acer-palmatum-beni-chidori/01-beni-chidori-tree.jpg",
+        "title": "04. Beni-chidori Japanese maple (Acer palmatum 'Beni-chidori')",
+        "creator": "Wobbly Monkey",
+        "creator_url": "https://www.flickr.com/photos/194065639@N07",
+        "source_page": "https://www.flickr.com/photos/194065639@N07/54005111938",
+        "original_url": "https://live.staticflickr.com/65535/54005111938_ae3bc558a1_b.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0/",
+        "retrieved_at": "2026-11-28",
+        "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+      },
+      {
+        "path": "/user-images/acer-palmatum-beni-chidori/02-beni-chidori-leaves.jpg",
+        "title": "04. Beni-chidori Japanese maple (Acer palmatum 'Beni-chidori') leaves",
+        "creator": "Wobbly Monkey",
+        "creator_url": "https://www.flickr.com/photos/194065639@N07",
+        "source_page": "https://www.flickr.com/photos/194065639@N07/54005297865",
+        "original_url": "https://live.staticflickr.com/65535/54005297865_3f53bc4966_b.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0/",
+        "retrieved_at": "2026-11-28",
+        "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+      }
+    ]
   },
   {
     "id": "acer-palmatum-beni-gasa",
@@ -75383,10 +75419,16 @@
       "public_ncsu_paths": [],
       "public_conifer_paths": [],
       "public_jmac_paths": [],
-      "public_user_paths": [],
-      "public_cover_path": null,
-      "public_paths": [],
-      "public_count": 0
+      "public_user_paths": [
+        "/user-images/acer-pseudosieboldianum-ice-dragon/01-ice-dragon-leaves.jpg",
+        "/user-images/acer-pseudosieboldianum-ice-dragon/02-ice-dragon-tree.jpg"
+      ],
+      "public_cover_path": "/user-images/acer-pseudosieboldianum-ice-dragon/01-ice-dragon-leaves.jpg",
+      "public_paths": [
+        "/user-images/acer-pseudosieboldianum-ice-dragon/01-ice-dragon-leaves.jpg",
+        "/user-images/acer-pseudosieboldianum-ice-dragon/02-ice-dragon-tree.jpg"
+      ],
+      "public_count": 2
     },
     "sources": [
       {
@@ -75513,7 +75555,37 @@
         "propagation": "可于冬末采用嫁接繁殖，或于初夏进行软枝扦插繁殖。"
       }
     },
-    "has_mrmaple": false
+    "has_mrmaple": false,
+    "user_images": [
+      "Resource/园艺/raw/user-images/acer-pseudosieboldianum-ice-dragon/01-ice-dragon-leaves.jpg",
+      "Resource/园艺/raw/user-images/acer-pseudosieboldianum-ice-dragon/02-ice-dragon-tree.jpg"
+    ],
+    "image_attributions": [
+      {
+        "path": "/user-images/acer-pseudosieboldianum-ice-dragon/01-ice-dragon-leaves.jpg",
+        "title": "Acer x pseudosieboldianum 'IslID' [Ice Dragon] leaves",
+        "creator": "F. D. Richards",
+        "creator_url": "https://www.flickr.com/photos/50697352@N00",
+        "source_page": "https://www.flickr.com/photos/50697352@N00/50233495572",
+        "original_url": "https://live.staticflickr.com/65535/50233495572_1f0f9e8800_b.jpg",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "retrieved_at": "2026-11-28",
+        "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+      },
+      {
+        "path": "/user-images/acer-pseudosieboldianum-ice-dragon/02-ice-dragon-tree.jpg",
+        "title": "Acer x pseudosieboldianum 'IslID' [Ice Dragon] tree",
+        "creator": "F. D. Richards",
+        "creator_url": "https://www.flickr.com/photos/50697352@N00",
+        "source_page": "https://www.flickr.com/photos/50697352@N00/50233279521",
+        "original_url": "https://live.staticflickr.com/65535/50233279521_55e0a15a57_b.jpg",
+        "license": "CC BY-SA 2.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+        "retrieved_at": "2026-11-28",
+        "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+      }
+    ]
   },
   {
     "id": "acer-palmatum-ichigyo-ji",
@@ -83925,10 +83997,14 @@
       "public_ncsu_paths": [],
       "public_conifer_paths": [],
       "public_jmac_paths": [],
-      "public_user_paths": [],
-      "public_cover_path": null,
-      "public_paths": [],
-      "public_count": 0
+      "public_user_paths": [
+        "/user-images/acer-palmatum-kagero/01-kagero-leaves.jpg"
+      ],
+      "public_cover_path": "/user-images/acer-palmatum-kagero/01-kagero-leaves.jpg",
+      "public_paths": [
+        "/user-images/acer-palmatum-kagero/01-kagero-leaves.jpg"
+      ],
+      "public_count": 1
     },
     "sources": [
       {
@@ -83997,7 +84073,24 @@
     },
     "has_mrmaple": false,
     "rhs_zh": null,
-    "mrmaple": null
+    "mrmaple": null,
+    "user_images": [
+      "Resource/园艺/raw/user-images/acer-palmatum-kagero/01-kagero-leaves.jpg"
+    ],
+    "image_attributions": [
+      {
+        "path": "/user-images/acer-palmatum-kagero/01-kagero-leaves.jpg",
+        "title": "Acer palmatum 'Kagero' JPG1F",
+        "creator": "Jean-Pol GRANDMONT",
+        "creator_url": "https://commons.wikimedia.org/wiki/User:Jean-Pol_GRANDMONT",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Acer_palmatum_%27Kagero%27_JPG1F.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Acer_palmatum_%27Kagero%27_JPG1F.jpg",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "retrieved_at": "2026-11-28",
+        "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+      }
+    ]
   },
   {
     "id": "acer-palmatum-kagiri-nishiki",
@@ -116910,10 +117003,14 @@
       "public_ncsu_paths": [],
       "public_conifer_paths": [],
       "public_jmac_paths": [],
-      "public_user_paths": [],
-      "public_cover_path": null,
-      "public_paths": [],
-      "public_count": 0
+      "public_user_paths": [
+        "/user-images/acer-pseudoplatanus-nizetii/01-nizetii-leaves.jpg"
+      ],
+      "public_cover_path": "/user-images/acer-pseudoplatanus-nizetii/01-nizetii-leaves.jpg",
+      "public_paths": [
+        "/user-images/acer-pseudoplatanus-nizetii/01-nizetii-leaves.jpg"
+      ],
+      "public_count": 1
     },
     "sources": [
       {
@@ -117016,7 +117113,24 @@
     "descriptions_zh": {
       "preferred": "尼泽提是一款非常稀少的欧亚槭品种，非常的耐寒。 春天的新叶是鲑鱼粉的底色夹杂着黄绿色，成熟叶是绿色混着奶油白的一个颜色，叶子非常独特，因为每一片的叶子花纹都不相同。 夏季奶油白部分会变成一个浅黄绿色，需要及时遮阴，避免出现日灼现象。 秋天的颜色是黄色和橙红色的。 由法国 Makoy Nurseries 于 1887 年引入。"
     },
-    "has_mrmaple": false
+    "has_mrmaple": false,
+    "user_images": [
+      "Resource/园艺/raw/user-images/acer-pseudoplatanus-nizetii/01-nizetii-leaves.jpg"
+    ],
+    "image_attributions": [
+      {
+        "path": "/user-images/acer-pseudoplatanus-nizetii/01-nizetii-leaves.jpg",
+        "title": "Acer pseudoplatanus Nizetii 2017-06-25 3001",
+        "creator": "Salicyna",
+        "creator_url": "https://commons.wikimedia.org/wiki/User:Salicyna",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Acer_pseudoplatanus_Nizetii_2017-06-25_3001.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Acer_pseudoplatanus_Nizetii_2017-06-25_3001.jpg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "retrieved_at": "2026-11-28",
+        "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+      }
+    ]
   },
   {
     "id": "acer-palmatum-nomura",
@@ -150770,10 +150884,14 @@
       "public_ncsu_paths": [],
       "public_conifer_paths": [],
       "public_jmac_paths": [],
-      "public_user_paths": [],
-      "public_cover_path": null,
-      "public_paths": [],
-      "public_count": 0
+      "public_user_paths": [
+        "/user-images/acer-palmatum-rubrum/01-rubrum-tree.jpg"
+      ],
+      "public_cover_path": "/user-images/acer-palmatum-rubrum/01-rubrum-tree.jpg",
+      "public_paths": [
+        "/user-images/acer-palmatum-rubrum/01-rubrum-tree.jpg"
+      ],
+      "public_count": 1
     },
     "sources": [
       {
@@ -150860,7 +150978,24 @@
     "descriptions_zh": {
       "preferred": "该大叶品种具 7 个卵形裂片，裂片分离深度超过叶片至叶基距离的一半。 裂片先端渐尖，边缘略具锯齿。 叶片长宽约 9-12 厘米，叶柄约 4 厘米长。 叶色为深栗红色，初展时颜色较浅，到晚春及夏季则转为极为浓郁的色调。 夏末叶色转为绿红色或青铜色。 秋色为浓烈的深红色。 该品种生长强健、树姿直立，成熟后形成宽展树冠。 枝条粗壮，耐寒性好。 株高可达 4 米，冠幅更宽。 早期资料有时将该品种与 ‘Sanguineum’ 视为同物，但 ‘Rubrum’ 的叶色始终更深。 该品种也曾以 ‘Septemlobum Rubrum’ 之名流通。"
     },
-    "has_mrmaple": false
+    "has_mrmaple": false,
+    "user_images": [
+      "Resource/园艺/raw/user-images/acer-palmatum-rubrum/01-rubrum-tree.jpg"
+    ],
+    "image_attributions": [
+      {
+        "path": "/user-images/acer-palmatum-rubrum/01-rubrum-tree.jpg",
+        "title": "Villa Taranto - Acer palmatum rubrum",
+        "creator": "Wolfgang Sauber",
+        "creator_url": "https://commons.wikimedia.org/wiki/User:W. Sauber",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Villa_Taranto_-_Acer_palmatum_rubrum.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Villa_Taranto_-_Acer_palmatum_rubrum.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "retrieved_at": "2026-11-28",
+        "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+      }
+    ]
   },
   {
     "id": "acer-japonicum-ruby",
@@ -165272,10 +165407,18 @@
       "public_ncsu_paths": [],
       "public_conifer_paths": [],
       "public_jmac_paths": [],
-      "public_user_paths": [],
-      "public_cover_path": null,
-      "public_paths": [],
-      "public_count": 0
+      "public_user_paths": [
+        "/user-images/acer-palmatum-shime-no-uchi/01-shime-no-uchi-leaves.jpg",
+        "/user-images/acer-palmatum-shime-no-uchi/02-shime-no-uchi-seeds.jpg",
+        "/user-images/acer-palmatum-shime-no-uchi/03-shime-no-uchi-tree.jpg"
+      ],
+      "public_cover_path": "/user-images/acer-palmatum-shime-no-uchi/01-shime-no-uchi-leaves.jpg",
+      "public_paths": [
+        "/user-images/acer-palmatum-shime-no-uchi/01-shime-no-uchi-leaves.jpg",
+        "/user-images/acer-palmatum-shime-no-uchi/02-shime-no-uchi-seeds.jpg",
+        "/user-images/acer-palmatum-shime-no-uchi/03-shime-no-uchi-tree.jpg"
+      ],
+      "public_count": 3
     },
     "sources": [
       {
@@ -165369,7 +165512,50 @@
     "descriptions_zh": {
       "preferred": "该品种细长的裂片在春季和初夏呈深红色或紫红色，随后逐渐转为带红调的绿色或古铜绿色。 秋季以绯红色调为主。 其叶色的持红性不如 'Atrolineare'。 叶片多为 5 裂，偶见 3 裂或 7 裂，长 5-7 厘米，宽约 6 厘米。 每个裂片宽可达 6 毫米，叶缘略具锯齿。 叶柄长约 3 厘米。 该品种生长速度较 'Atrolineare' 慢，裂片也略宽。 日本方面记载 'Shime-no-uchi' 很少超过 1 米高，但在西方栽培中可达 2. 5-3 米高。 其株形直立，但小枝较细密。 过去其名中的 Shin 有“新”之意，表明该品种是著名 'Desho\\jo\\' 的较晚期改良选拔。 在春季，它是 Maplewood 收集区乃至其他地方最为耀眼的观叶品种之一。 有人将其叶色形容为消防车红，但用火焰猩红或深绯红来描述更为贴切。 许多人认为，其叶色比"
     },
-    "has_mrmaple": false
+    "has_mrmaple": false,
+    "user_images": [
+      "Resource/园艺/raw/user-images/acer-palmatum-shime-no-uchi/01-shime-no-uchi-leaves.jpg",
+      "Resource/园艺/raw/user-images/acer-palmatum-shime-no-uchi/02-shime-no-uchi-seeds.jpg",
+      "Resource/园艺/raw/user-images/acer-palmatum-shime-no-uchi/03-shime-no-uchi-tree.jpg"
+    ],
+    "image_attributions": [
+      {
+        "path": "/user-images/acer-palmatum-shime-no-uchi/01-shime-no-uchi-leaves.jpg",
+        "title": "Acer palmatum 'Shime-no-uchi' leaves",
+        "creator": "Averater",
+        "creator_url": "https://commons.wikimedia.org/wiki/User:Averater",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Acer_palmatum_%27Shime-no-uchi%27_leaves.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Acer_palmatum_%27Shime-no-uchi%27_leaves.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "retrieved_at": "2026-11-28",
+        "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+      },
+      {
+        "path": "/user-images/acer-palmatum-shime-no-uchi/02-shime-no-uchi-seeds.jpg",
+        "title": "Acer palmatum 'Shime-no-uchi' seeds",
+        "creator": "Averater",
+        "creator_url": "https://commons.wikimedia.org/wiki/User:Averater",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Acer_palmatum_%27Shime-no-uchi%27_seeds.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Acer_palmatum_%27Shime-no-uchi%27_seeds.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "retrieved_at": "2026-11-28",
+        "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+      },
+      {
+        "path": "/user-images/acer-palmatum-shime-no-uchi/03-shime-no-uchi-tree.jpg",
+        "title": "Acer palmatum 'Shime-no-uchi' tree",
+        "creator": "Averater",
+        "creator_url": "https://commons.wikimedia.org/wiki/User:Averater",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Acer_palmatum_%27Shime-no-uchi%27_tree.jpg",
+        "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Acer_palmatum_%27Shime-no-uchi%27_tree.jpg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "retrieved_at": "2026-11-28",
+        "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+      }
+    ]
   },
   {
     "id": "acer-palmatum-shin-chishio",
@@ -204112,15 +204298,55 @@
     "images": {
       "count": 2,
       "public_rhs_paths": [],
-      "public_mrmaple_paths": [],
+      "public_mrmaple_paths": [
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/01-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042499.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/02-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042550.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/03-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042556.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/04-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042561.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/05-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042568.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/06-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042572.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/07-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042577.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/08-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042582.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/09-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042587.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/10-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042592.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/11-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042597.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/12-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042504.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/13-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042510.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/14-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042516.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/15-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042521.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/16-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042528.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/17-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042536.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/18-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042541.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/19-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042545.jpg"
+      ],
       "public_herter_paths": [],
       "public_ncsu_paths": [],
       "public_conifer_paths": [],
       "public_jmac_paths": [],
       "public_user_paths": [],
-      "public_cover_path": null,
-      "public_paths": [],
-      "public_count": 0
+      "public_cover_path": "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/18-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042541.jpg",
+      "public_paths": [
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/18-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042541.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/01-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042499.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/02-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042550.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/03-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042556.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/04-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042561.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/05-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042568.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/06-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042572.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/07-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042577.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/08-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042582.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/09-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042587.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/10-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042592.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/11-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042597.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/12-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042504.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/13-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042510.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/14-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042516.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/15-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042521.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/16-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042528.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/17-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042536.jpg",
+        "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/19-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042545.jpg"
+      ],
+      "public_count": 19
     },
     "sources": [
       {
@@ -204252,7 +204478,7 @@
       },
       "description": "生长健壮、树形直立的落叶乔木，高约 4-5 米；植株在栽培 5 年后树皮会形成显著的粗糙木栓质表皮，且随树龄增长愈发明显。 叶较小，掌状 5 裂，裂片细裂，绿色，秋季转为金黄色和橙色。"
     },
-    "has_mrmaple": false
+    "has_mrmaple": true
   },
   {
     "id": "acer-shirasawanum",

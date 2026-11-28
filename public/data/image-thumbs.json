@@ -4162,5 +4162,45 @@
   "/user-images/acer-pictum-akikaze-nishiki/03-1_-Acer-truncatum-Akikaze-nishiki-2__1_.jpg": {
     "480": "/thumbs/user-images/acer-pictum-akikaze-nishiki/03-1_-Acer-truncatum-Akikaze-nishiki-2__1_-w480.webp",
     "960": "/thumbs/user-images/acer-pictum-akikaze-nishiki/03-1_-Acer-truncatum-Akikaze-nishiki-2__1_-w960.webp"
+  },
+  "/user-images/acer-palmatum-beni-chidori/01-beni-chidori-tree.jpg": {
+    "480": "/thumbs/user-images/acer-palmatum-beni-chidori/01-beni-chidori-tree-w480.webp",
+    "960": "/thumbs/user-images/acer-palmatum-beni-chidori/01-beni-chidori-tree-w960.webp"
+  },
+  "/user-images/acer-palmatum-beni-chidori/02-beni-chidori-leaves.jpg": {
+    "480": "/thumbs/user-images/acer-palmatum-beni-chidori/02-beni-chidori-leaves-w480.webp",
+    "960": "/thumbs/user-images/acer-palmatum-beni-chidori/02-beni-chidori-leaves-w960.webp"
+  },
+  "/user-images/acer-palmatum-kagero/01-kagero-leaves.jpg": {
+    "480": "/thumbs/user-images/acer-palmatum-kagero/01-kagero-leaves-w480.webp",
+    "960": "/thumbs/user-images/acer-palmatum-kagero/01-kagero-leaves-w960.webp"
+  },
+  "/user-images/acer-palmatum-rubrum/01-rubrum-tree.jpg": {
+    "480": "/thumbs/user-images/acer-palmatum-rubrum/01-rubrum-tree-w480.webp",
+    "960": "/thumbs/user-images/acer-palmatum-rubrum/01-rubrum-tree-w960.webp"
+  },
+  "/user-images/acer-palmatum-shime-no-uchi/01-shime-no-uchi-leaves.jpg": {
+    "480": "/thumbs/user-images/acer-palmatum-shime-no-uchi/01-shime-no-uchi-leaves-w480.webp",
+    "960": "/thumbs/user-images/acer-palmatum-shime-no-uchi/01-shime-no-uchi-leaves-w960.webp"
+  },
+  "/user-images/acer-palmatum-shime-no-uchi/02-shime-no-uchi-seeds.jpg": {
+    "480": "/thumbs/user-images/acer-palmatum-shime-no-uchi/02-shime-no-uchi-seeds-w480.webp",
+    "960": "/thumbs/user-images/acer-palmatum-shime-no-uchi/02-shime-no-uchi-seeds-w960.webp"
+  },
+  "/user-images/acer-palmatum-shime-no-uchi/03-shime-no-uchi-tree.jpg": {
+    "480": "/thumbs/user-images/acer-palmatum-shime-no-uchi/03-shime-no-uchi-tree-w480.webp",
+    "960": "/thumbs/user-images/acer-palmatum-shime-no-uchi/03-shime-no-uchi-tree-w960.webp"
+  },
+  "/user-images/acer-pseudoplatanus-nizetii/01-nizetii-leaves.jpg": {
+    "480": "/thumbs/user-images/acer-pseudoplatanus-nizetii/01-nizetii-leaves-w480.webp",
+    "960": "/thumbs/user-images/acer-pseudoplatanus-nizetii/01-nizetii-leaves-w960.webp"
+  },
+  "/user-images/acer-pseudosieboldianum-ice-dragon/01-ice-dragon-leaves.jpg": {
+    "480": "/thumbs/user-images/acer-pseudosieboldianum-ice-dragon/01-ice-dragon-leaves-w480.webp",
+    "960": "/thumbs/user-images/acer-pseudosieboldianum-ice-dragon/01-ice-dragon-leaves-w960.webp"
+  },
+  "/user-images/acer-pseudosieboldianum-ice-dragon/02-ice-dragon-tree.jpg": {
+    "480": "/thumbs/user-images/acer-pseudosieboldianum-ice-dragon/02-ice-dragon-tree-w480.webp",
+    "960": "/thumbs/user-images/acer-pseudosieboldianum-ice-dragon/02-ice-dragon-tree-w960.webp"
   }
 }

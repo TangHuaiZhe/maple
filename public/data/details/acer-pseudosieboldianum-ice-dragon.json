@@ -21,10 +21,16 @@
     "public_ncsu_paths": [],
     "public_conifer_paths": [],
     "public_jmac_paths": [],
-    "public_user_paths": [],
-    "public_cover_path": null,
-    "public_paths": [],
-    "public_count": 0
+    "public_user_paths": [
+      "/user-images/acer-pseudosieboldianum-ice-dragon/01-ice-dragon-leaves.jpg",
+      "/user-images/acer-pseudosieboldianum-ice-dragon/02-ice-dragon-tree.jpg"
+    ],
+    "public_cover_path": "/user-images/acer-pseudosieboldianum-ice-dragon/01-ice-dragon-leaves.jpg",
+    "public_paths": [
+      "/user-images/acer-pseudosieboldianum-ice-dragon/01-ice-dragon-leaves.jpg",
+      "/user-images/acer-pseudosieboldianum-ice-dragon/02-ice-dragon-tree.jpg"
+    ],
+    "public_count": 2
   },
   "sources": [
     {
@@ -151,5 +157,35 @@
       "propagation": "可于冬末采用嫁接繁殖，或于初夏进行软枝扦插繁殖。"
     }
   },
-  "has_mrmaple": false
+  "has_mrmaple": false,
+  "user_images": [
+    "Resource/园艺/raw/user-images/acer-pseudosieboldianum-ice-dragon/01-ice-dragon-leaves.jpg",
+    "Resource/园艺/raw/user-images/acer-pseudosieboldianum-ice-dragon/02-ice-dragon-tree.jpg"
+  ],
+  "image_attributions": [
+    {
+      "path": "/user-images/acer-pseudosieboldianum-ice-dragon/01-ice-dragon-leaves.jpg",
+      "title": "Acer x pseudosieboldianum 'IslID' [Ice Dragon] leaves",
+      "creator": "F. D. Richards",
+      "creator_url": "https://www.flickr.com/photos/50697352@N00",
+      "source_page": "https://www.flickr.com/photos/50697352@N00/50233495572",
+      "original_url": "https://live.staticflickr.com/65535/50233495572_1f0f9e8800_b.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "retrieved_at": "2026-11-28",
+      "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+    },
+    {
+      "path": "/user-images/acer-pseudosieboldianum-ice-dragon/02-ice-dragon-tree.jpg",
+      "title": "Acer x pseudosieboldianum 'IslID' [Ice Dragon] tree",
+      "creator": "F. D. Richards",
+      "creator_url": "https://www.flickr.com/photos/50697352@N00",
+      "source_page": "https://www.flickr.com/photos/50697352@N00/50233279521",
+      "original_url": "https://live.staticflickr.com/65535/50233279521_55e0a15a57_b.jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "retrieved_at": "2026-11-28",
+      "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+    }
+  ]
 }

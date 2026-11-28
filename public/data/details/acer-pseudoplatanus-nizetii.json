@@ -21,10 +21,14 @@
     "public_ncsu_paths": [],
     "public_conifer_paths": [],
     "public_jmac_paths": [],
-    "public_user_paths": [],
-    "public_cover_path": null,
-    "public_paths": [],
-    "public_count": 0
+    "public_user_paths": [
+      "/user-images/acer-pseudoplatanus-nizetii/01-nizetii-leaves.jpg"
+    ],
+    "public_cover_path": "/user-images/acer-pseudoplatanus-nizetii/01-nizetii-leaves.jpg",
+    "public_paths": [
+      "/user-images/acer-pseudoplatanus-nizetii/01-nizetii-leaves.jpg"
+    ],
+    "public_count": 1
   },
   "sources": [
     {
@@ -127,5 +131,22 @@
   "descriptions_zh": {
     "preferred": "尼泽提是一款非常稀少的欧亚槭品种，非常的耐寒。 春天的新叶是鲑鱼粉的底色夹杂着黄绿色，成熟叶是绿色混着奶油白的一个颜色，叶子非常独特，因为每一片的叶子花纹都不相同。 夏季奶油白部分会变成一个浅黄绿色，需要及时遮阴，避免出现日灼现象。 秋天的颜色是黄色和橙红色的。 由法国 Makoy Nurseries 于 1887 年引入。"
   },
-  "has_mrmaple": false
+  "has_mrmaple": false,
+  "user_images": [
+    "Resource/园艺/raw/user-images/acer-pseudoplatanus-nizetii/01-nizetii-leaves.jpg"
+  ],
+  "image_attributions": [
+    {
+      "path": "/user-images/acer-pseudoplatanus-nizetii/01-nizetii-leaves.jpg",
+      "title": "Acer pseudoplatanus Nizetii 2017-06-25 3001",
+      "creator": "Salicyna",
+      "creator_url": "https://commons.wikimedia.org/wiki/User:Salicyna",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Acer_pseudoplatanus_Nizetii_2017-06-25_3001.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Acer_pseudoplatanus_Nizetii_2017-06-25_3001.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "retrieved_at": "2026-11-28",
+      "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+    }
+  ]
 }

@@ -25,10 +25,18 @@
     "public_ncsu_paths": [],
     "public_conifer_paths": [],
     "public_jmac_paths": [],
-    "public_user_paths": [],
-    "public_cover_path": null,
-    "public_paths": [],
-    "public_count": 0
+    "public_user_paths": [
+      "/user-images/acer-palmatum-shime-no-uchi/01-shime-no-uchi-leaves.jpg",
+      "/user-images/acer-palmatum-shime-no-uchi/02-shime-no-uchi-seeds.jpg",
+      "/user-images/acer-palmatum-shime-no-uchi/03-shime-no-uchi-tree.jpg"
+    ],
+    "public_cover_path": "/user-images/acer-palmatum-shime-no-uchi/01-shime-no-uchi-leaves.jpg",
+    "public_paths": [
+      "/user-images/acer-palmatum-shime-no-uchi/01-shime-no-uchi-leaves.jpg",
+      "/user-images/acer-palmatum-shime-no-uchi/02-shime-no-uchi-seeds.jpg",
+      "/user-images/acer-palmatum-shime-no-uchi/03-shime-no-uchi-tree.jpg"
+    ],
+    "public_count": 3
   },
   "sources": [
     {
@@ -122,5 +130,48 @@
   "descriptions_zh": {
     "preferred": "该品种细长的裂片在春季和初夏呈深红色或紫红色，随后逐渐转为带红调的绿色或古铜绿色。 秋季以绯红色调为主。 其叶色的持红性不如 'Atrolineare'。 叶片多为 5 裂，偶见 3 裂或 7 裂，长 5-7 厘米，宽约 6 厘米。 每个裂片宽可达 6 毫米，叶缘略具锯齿。 叶柄长约 3 厘米。 该品种生长速度较 'Atrolineare' 慢，裂片也略宽。 日本方面记载 'Shime-no-uchi' 很少超过 1 米高，但在西方栽培中可达 2. 5-3 米高。 其株形直立，但小枝较细密。 过去其名中的 Shin 有“新”之意，表明该品种是著名 'Desho\\jo\\' 的较晚期改良选拔。 在春季，它是 Maplewood 收集区乃至其他地方最为耀眼的观叶品种之一。 有人将其叶色形容为消防车红，但用火焰猩红或深绯红来描述更为贴切。 许多人认为，其叶色比"
   },
-  "has_mrmaple": false
+  "has_mrmaple": false,
+  "user_images": [
+    "Resource/园艺/raw/user-images/acer-palmatum-shime-no-uchi/01-shime-no-uchi-leaves.jpg",
+    "Resource/园艺/raw/user-images/acer-palmatum-shime-no-uchi/02-shime-no-uchi-seeds.jpg",
+    "Resource/园艺/raw/user-images/acer-palmatum-shime-no-uchi/03-shime-no-uchi-tree.jpg"
+  ],
+  "image_attributions": [
+    {
+      "path": "/user-images/acer-palmatum-shime-no-uchi/01-shime-no-uchi-leaves.jpg",
+      "title": "Acer palmatum 'Shime-no-uchi' leaves",
+      "creator": "Averater",
+      "creator_url": "https://commons.wikimedia.org/wiki/User:Averater",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Acer_palmatum_%27Shime-no-uchi%27_leaves.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Acer_palmatum_%27Shime-no-uchi%27_leaves.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "retrieved_at": "2026-11-28",
+      "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+    },
+    {
+      "path": "/user-images/acer-palmatum-shime-no-uchi/02-shime-no-uchi-seeds.jpg",
+      "title": "Acer palmatum 'Shime-no-uchi' seeds",
+      "creator": "Averater",
+      "creator_url": "https://commons.wikimedia.org/wiki/User:Averater",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Acer_palmatum_%27Shime-no-uchi%27_seeds.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Acer_palmatum_%27Shime-no-uchi%27_seeds.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "retrieved_at": "2026-11-28",
+      "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+    },
+    {
+      "path": "/user-images/acer-palmatum-shime-no-uchi/03-shime-no-uchi-tree.jpg",
+      "title": "Acer palmatum 'Shime-no-uchi' tree",
+      "creator": "Averater",
+      "creator_url": "https://commons.wikimedia.org/wiki/User:Averater",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Acer_palmatum_%27Shime-no-uchi%27_tree.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Acer_palmatum_%27Shime-no-uchi%27_tree.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "retrieved_at": "2026-11-28",
+      "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+    }
+  ]
 }

@@ -25,10 +25,16 @@
     "public_ncsu_paths": [],
     "public_conifer_paths": [],
     "public_jmac_paths": [],
-    "public_user_paths": [],
-    "public_cover_path": null,
-    "public_paths": [],
-    "public_count": 0
+    "public_user_paths": [
+      "/user-images/acer-palmatum-beni-chidori/01-beni-chidori-tree.jpg",
+      "/user-images/acer-palmatum-beni-chidori/02-beni-chidori-leaves.jpg"
+    ],
+    "public_cover_path": "/user-images/acer-palmatum-beni-chidori/01-beni-chidori-tree.jpg",
+    "public_paths": [
+      "/user-images/acer-palmatum-beni-chidori/01-beni-chidori-tree.jpg",
+      "/user-images/acer-palmatum-beni-chidori/02-beni-chidori-leaves.jpg"
+    ],
+    "public_count": 2
   },
   "sources": [
     {
@@ -136,5 +142,35 @@
   "descriptions_zh": {
     "preferred": "这是一个日本品种，属于春季亮粉红至红色叶的日本枫类型之一，与广受欢迎的 'Corallinum' 相似。 新叶萌发时为深粉红红色，随后转为橙红色，并带黄色叶脉和叶缘，夏季则变为中绿色。 秋色为猩红色。 新梢和叶柄为红色。 叶片较小，5 至 7 裂，中度深裂。 'Beni chidori' 生长缓慢，高约 10 英尺（3 米），非常适合盆景和容器栽培。 其名称意为“红千鸟”。"
   },
-  "has_mrmaple": false
+  "has_mrmaple": false,
+  "user_images": [
+    "Resource/园艺/raw/user-images/acer-palmatum-beni-chidori/01-beni-chidori-tree.jpg",
+    "Resource/园艺/raw/user-images/acer-palmatum-beni-chidori/02-beni-chidori-leaves.jpg"
+  ],
+  "image_attributions": [
+    {
+      "path": "/user-images/acer-palmatum-beni-chidori/01-beni-chidori-tree.jpg",
+      "title": "04. Beni-chidori Japanese maple (Acer palmatum 'Beni-chidori')",
+      "creator": "Wobbly Monkey",
+      "creator_url": "https://www.flickr.com/photos/194065639@N07",
+      "source_page": "https://www.flickr.com/photos/194065639@N07/54005111938",
+      "original_url": "https://live.staticflickr.com/65535/54005111938_ae3bc558a1_b.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "retrieved_at": "2026-11-28",
+      "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+    },
+    {
+      "path": "/user-images/acer-palmatum-beni-chidori/02-beni-chidori-leaves.jpg",
+      "title": "04. Beni-chidori Japanese maple (Acer palmatum 'Beni-chidori') leaves",
+      "creator": "Wobbly Monkey",
+      "creator_url": "https://www.flickr.com/photos/194065639@N07",
+      "source_page": "https://www.flickr.com/photos/194065639@N07/54005297865",
+      "original_url": "https://live.staticflickr.com/65535/54005297865_3f53bc4966_b.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "retrieved_at": "2026-11-28",
+      "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+    }
+  ]
 }

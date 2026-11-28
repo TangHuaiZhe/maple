@@ -16,15 +16,55 @@
   "images": {
     "count": 2,
     "public_rhs_paths": [],
-    "public_mrmaple_paths": [],
+    "public_mrmaple_paths": [
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/01-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042499.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/02-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042550.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/03-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042556.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/04-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042561.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/05-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042568.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/06-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042572.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/07-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042577.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/08-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042582.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/09-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042587.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/10-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042592.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/11-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042597.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/12-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042504.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/13-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042510.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/14-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042516.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/15-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042521.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/16-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042528.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/17-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042536.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/18-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042541.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/19-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042545.jpg"
+    ],
     "public_herter_paths": [],
     "public_ncsu_paths": [],
     "public_conifer_paths": [],
     "public_jmac_paths": [],
     "public_user_paths": [],
-    "public_cover_path": null,
-    "public_paths": [],
-    "public_count": 0
+    "public_cover_path": "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/18-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042541.jpg",
+    "public_paths": [
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/18-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042541.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/01-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042499.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/02-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042550.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/03-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042556.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/04-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042561.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/05-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042568.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/06-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042572.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/07-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042577.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/08-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042582.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/09-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042587.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/10-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042592.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/11-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042597.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/12-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042504.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/13-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042510.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/14-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042516.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/15-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042521.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/16-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042528.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/17-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042536.jpg",
+      "/mrmaple-images/buy-acer-palmatum-arakawa-rough-bark-japanese-maple/19-Acer_palmatum_Arakawa_Rough_Bark_Japanese_Maple_-_Mr_Maple_Buy_Japanese_Maple_Trees-2042545.jpg"
+    ],
+    "public_count": 19
   },
   "sources": [
     {
@@ -156,5 +196,5 @@
     },
     "description": "生长健壮、树形直立的落叶乔木，高约 4-5 米；植株在栽培 5 年后树皮会形成显著的粗糙木栓质表皮，且随树龄增长愈发明显。 叶较小，掌状 5 裂，裂片细裂，绿色，秋季转为金黄色和橙色。"
   },
-  "has_mrmaple": false
+  "has_mrmaple": true
 }

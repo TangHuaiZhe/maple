@@ -25,10 +25,14 @@
     "public_ncsu_paths": [],
     "public_conifer_paths": [],
     "public_jmac_paths": [],
-    "public_user_paths": [],
-    "public_cover_path": null,
-    "public_paths": [],
-    "public_count": 0
+    "public_user_paths": [
+      "/user-images/acer-palmatum-rubrum/01-rubrum-tree.jpg"
+    ],
+    "public_cover_path": "/user-images/acer-palmatum-rubrum/01-rubrum-tree.jpg",
+    "public_paths": [
+      "/user-images/acer-palmatum-rubrum/01-rubrum-tree.jpg"
+    ],
+    "public_count": 1
   },
   "sources": [
     {
@@ -115,5 +119,22 @@
   "descriptions_zh": {
     "preferred": "该大叶品种具 7 个卵形裂片，裂片分离深度超过叶片至叶基距离的一半。 裂片先端渐尖，边缘略具锯齿。 叶片长宽约 9-12 厘米，叶柄约 4 厘米长。 叶色为深栗红色，初展时颜色较浅，到晚春及夏季则转为极为浓郁的色调。 夏末叶色转为绿红色或青铜色。 秋色为浓烈的深红色。 该品种生长强健、树姿直立，成熟后形成宽展树冠。 枝条粗壮，耐寒性好。 株高可达 4 米，冠幅更宽。 早期资料有时将该品种与 ‘Sanguineum’ 视为同物，但 ‘Rubrum’ 的叶色始终更深。 该品种也曾以 ‘Septemlobum Rubrum’ 之名流通。"
   },
-  "has_mrmaple": false
+  "has_mrmaple": false,
+  "user_images": [
+    "Resource/园艺/raw/user-images/acer-palmatum-rubrum/01-rubrum-tree.jpg"
+  ],
+  "image_attributions": [
+    {
+      "path": "/user-images/acer-palmatum-rubrum/01-rubrum-tree.jpg",
+      "title": "Villa Taranto - Acer palmatum rubrum",
+      "creator": "Wolfgang Sauber",
+      "creator_url": "https://commons.wikimedia.org/wiki/User:W. Sauber",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Villa_Taranto_-_Acer_palmatum_rubrum.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/72/Villa_Taranto_-_Acer_palmatum_rubrum.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "retrieved_at": "2026-11-28",
+      "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+    }
+  ]
 }

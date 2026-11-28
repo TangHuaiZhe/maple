@@ -26,10 +26,14 @@
     "public_ncsu_paths": [],
     "public_conifer_paths": [],
     "public_jmac_paths": [],
-    "public_user_paths": [],
-    "public_cover_path": null,
-    "public_paths": [],
-    "public_count": 0
+    "public_user_paths": [
+      "/user-images/acer-palmatum-kagero/01-kagero-leaves.jpg"
+    ],
+    "public_cover_path": "/user-images/acer-palmatum-kagero/01-kagero-leaves.jpg",
+    "public_paths": [
+      "/user-images/acer-palmatum-kagero/01-kagero-leaves.jpg"
+    ],
+    "public_count": 1
   },
   "sources": [
     {
@@ -98,5 +102,22 @@
   },
   "has_mrmaple": false,
   "rhs_zh": null,
-  "mrmaple": null
+  "mrmaple": null,
+  "user_images": [
+    "Resource/园艺/raw/user-images/acer-palmatum-kagero/01-kagero-leaves.jpg"
+  ],
+  "image_attributions": [
+    {
+      "path": "/user-images/acer-palmatum-kagero/01-kagero-leaves.jpg",
+      "title": "Acer palmatum 'Kagero' JPG1F",
+      "creator": "Jean-Pol GRANDMONT",
+      "creator_url": "https://commons.wikimedia.org/wiki/User:Jean-Pol_GRANDMONT",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Acer_palmatum_%27Kagero%27_JPG1F.jpg",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Acer_palmatum_%27Kagero%27_JPG1F.jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "retrieved_at": "2026-11-28",
+      "changes": "Original JPEG retained; WebP thumbnails are resized and format-converted without editorial alteration."
+    }
+  ]
 }
