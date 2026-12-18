@@ -1,5 +1,7 @@
 # Image Pipeline Notes
 
+> 历史快照文档（2026-08 前后）。下方审计数字与部署命令已过时：当前线上由 GitHub Pages 发布，只上传 `public/thumbs` 与数据 JSON，原图和 `user-images` 不进入产物。最新说明见 `README.md` 与 `AGENTS.md`，需要实测数字请直接跑 `npm run image:audit`。
+
 ## Current Audit
 
 Run:

@@ -1,16 +1,16 @@
 # 日本枫树展示应用 Web + 微信小程序
 
-日本枫树品种百科，涵盖 580 个品种，支持中英文双语、拼音搜索、RHS 获奖筛选、收藏管理。
+日本枫树品种百科，涵盖 580 个品种，支持中英文双语、拼音搜索、RHS 获奖浏览、收藏管理。
 
 Web 线上地址：[https://tanghuaizhe.github.io/maple/](https://tanghuaizhe.github.io/maple/)
 
 ## 功能
 
-- **品种目录（探索）** — 580 个品种随机浏览，有图优先，支持下拉刷新重新打乱，中英文搜索（含拼音）
-- **RHS 获奖** — 29 个英国皇家园艺学会推荐品种，分页加载
+- **品种目录** — 580 个品种按拉丁名 A–Z 分组浏览，无限滚动；卡片优先使用编辑图/缩略图，支持中英文搜索（含拼音）与分类筛选
+- **RHS 获奖** — 29 个英国皇家园艺学会推荐品种，网格展示
 - **收藏与登录** — 未登录时保存在本机；Web 端可用邮箱免密码登录，并在不同设备间同步收藏
 - **品种详情** — 养护信息、多源图片画廊（RHS / Mr Maple / Herter / NCSU / Conifer Kingdom / JMAC）
-- **分享** — 小程序支持转发给好友和分享到朋友圈
+- **分享** — 小程序支持转发给好友
 - **双语** — 首次访问按浏览器首选语言自动选择中文或英文，手动切换后记住用户选择
 
 ## 目录结构
@@ -21,12 +21,14 @@ src/styles.css       Web 样式
 mini/                微信小程序（Taro 4 + React + TypeScript）
 public/data/         数据文件（直接维护，不由脚本生成）
   catalog.json       品种列表（580 条，含搜索索引）
-  awards.json        获奖品种（29 条）
+  awards.json        获奖品种（29 条，运行时加载）
   meta.json          元数据（计数、分类）
   details/*.json     单品种详情（580 个文件）
-  merged-cultivars.json  完整合并数据
-data-source/         原始数据快照与图片资产
-scripts/             数据同步与图片抓取脚本（仅在需要从源数据重建时使用）
+  merged-cultivars.json  完整合并数据（用于一致性校验）
+  image-thumbs.json  缩略图清单
+public/thumbs/       WebP 缩略图（w480 / w960，Web 与小程序共用）
+data-source/         原始数据快照与约 1.1 GB 原图（public/*-images 为符号链接）
+scripts/             数据同步、图片抓取/缩略图、SEO 生成与部署脚本
 ```
 
 ## 数据维护
@@ -42,7 +44,7 @@ scripts/             数据同步与图片抓取脚本（仅在需要从源数�
 
 - Web 列表页：运行时请求 `/data/catalog.json`（`src/dataUtils.ts` -> `loadCatalog()`）
 - Web 详情页：运行时请求 `/data/details/{id}.json`（`src/dataUtils.ts` -> `loadCultivar()`）
-- Web RHS 获奖页：当前使用 `src/App.tsx` 的 `RHS_AWARD_SELECTIONS` 常量（不读 `awards.json`）
+- Web RHS 获奖页：运行时请求 `/data/awards.json`（`src/dataUtils.ts` -> `loadAwardRecords()`），再由 `resolveAwardSelections()` 关联列表数据
 - 小程序列表页：运行时请求 `/data/catalog.json`（`mini/src/services/catalog.ts`）
 - 小程序详情页：运行时请求 `/data/details/{id}.json`（`mini/src/services/cultivar.ts`）
 - 小程序流行品种：读取包内 `mini/src/pages/popular/popular-ids.json`，由 `npm run sync-mini-popular-ids` 从 `public/data/popular-ids.json` 同步
@@ -96,6 +98,7 @@ npm run image:thumbs:write -- --covers-only # 只为目录封面生成小程序/
 - 发布源：`main` 分支的 `.github/workflows/deploy-pages.yml`
 - 每次推送到 `main` 后，GitHub Actions（GitHub 自动化工作流）会执行数据检查、单元测试和生产构建，再部署 `dist/`
 - Pages 产物包含应用、JSON 数据及 `public/thumbs/` 中的 WebP 缩略图；约 1.1 GB 的来源原图不进入 Pages 产物
+- `user-images`（本地编辑时上传的图片）同样被 CI 排除，引用 `/user-images/...` 的详情图在线上不会显示
 - Pages 使用 480px/960px 缩略图独立运行，不依赖 Firebase 或 CloudBase
 - Microsoft Clarity（微软网站分析）已在 `index.html` 接入
 - 构建会为首页、目录、RHS 获奖页和 580 个详情页生成可直接抓取的 HTML、规范链接、社交元数据、JSON-LD（结构化数据）、`sitemap.xml`（站点地图）和 `robots.txt`（爬虫规则）
@@ -126,9 +129,9 @@ npm run mini:dev     # 监听模式：修改源文件自动重编译，配合微
 
 在微信开发者工具中打开 `mini/` 目录（`miniprogramRoot` 指向 `dist/`）。
 
-小程序页面：popular（流行）、catalog（探索）、awards（获奖）、favorites（收藏）、cultivar-detail（详情）
+小程序页面：catalog（目录）、awards（RHS 获奖）、favorites（收藏）、cultivar-detail（详情）、popular（流行）、search（搜索）、about（关于）
 
-小程序 Tab：流行 / 探索 / RHS 获奖 / 收藏
+小程序 Tab（`mini/src/app.config.ts`）：目录 / RHS 获奖 / 收藏；`popular`、`search`、`about` 为普通页面，不在 tabBar 中
 
 小程序源码中的数据与图片地址已切换为 `https://tanghuaizhe.github.io/maple`，并使用 Pages 上的缩略图。已发布的小程序不会自动取得这项配置变更，仍需在微信开发者工具中重新构建、上传和发布。
 
